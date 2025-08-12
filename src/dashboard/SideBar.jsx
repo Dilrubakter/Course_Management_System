@@ -16,11 +16,14 @@ const Sidebar = () => {
             {/* Logo */}
             <Link to="/dashboard">
                 <div className="w-10 h-10 bg-yellow-500 rounded-lg flex items-center justify-center overflow-hidden">
+                    <button title="Dashboard">
+
                     <img
                         src="/src/images/icon.png" // or "https://example.com/logo.png"
                         alt="Logo"
                         className="w-full h-full object-contain"
                     />
+                    </button>
                 </div>
             </Link>
 
@@ -33,13 +36,7 @@ const Sidebar = () => {
                         <Grid3X3 className="w-5 h-5" />
                     </button>
                 </Link>
-                <Link to="/detail">
-                    <button
-                        title="Course Details"
-                        className="p-3 text-gray-400 hover:text-white hover:bg-gray-700 rounded-lg transition-colors">
-                        <BookOpen className="w-5 h-5" />
-                    </button>
-                </Link>
+                
                 <Link to="/create-course">
                     <button
                         title="Create Course"
