@@ -1,10 +1,10 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Sidebar from '../dashboard/SideBar'
-const CourseListPage = () => {
 
+const CourseListPage = () => {
     const navigate = useNavigate()
-    // Mock data - replace with actual data from your backend
+
     const [courses, setCourses] = useState([
         {
             id: 1,
@@ -24,11 +24,11 @@ const CourseListPage = () => {
         },
         {
             id: 3,
-            title: 'UI/UX Design Principles',
-            category: 'Design',
-            difficulty: 'Intermediate',
-            thumbnail: '/src/images/ui.png',
-            description: 'Learn essential design principles'
+            title: 'Digital Marketing Basics',
+            category: 'Marketing',
+            difficulty: 'Beginner',
+            thumbnail: '/src/images/market.png',
+            description: 'Introduction to digital marketing'
         },
         {
             id: 4,
@@ -37,14 +37,6 @@ const CourseListPage = () => {
             difficulty: 'Intermediate',
             thumbnail: '/src/images/python.png',
             description: 'Data analysis with Python'
-        },
-        {
-            id: 5,
-            title: 'Digital Marketing Basics',
-            category: 'Marketing',
-            difficulty: 'Beginner',
-            thumbnail: '/src/images/market.png',
-            description: 'Introduction to digital marketing'
         }
     ])
 
@@ -57,11 +49,9 @@ const CourseListPage = () => {
     const [showDeleteDialog, setShowDeleteDialog] = useState(false)
 
     const coursesPerPage = 10
-
     const categories = [...new Set(courses.map((course) => course.category))]
     const difficulties = ['Beginner', 'Intermediate', 'Advanced']
 
-    // Filter and sort courses
     const filteredAndSortedCourses = useMemo(() => {
         let filtered = courses.filter((course) => {
             const matchesSearch =
@@ -71,11 +61,9 @@ const CourseListPage = () => {
                 !selectedCategory || course.category === selectedCategory
             const matchesDifficulty =
                 !selectedDifficulty || course.difficulty === selectedDifficulty
-
             return matchesSearch && matchesCategory && matchesDifficulty
         })
 
-        // Sort courses
         filtered.sort((a, b) => {
             const comparison = a.title.localeCompare(b.title)
             return sortOrder === 'asc' ? comparison : -comparison
@@ -84,7 +72,6 @@ const CourseListPage = () => {
         return filtered
     }, [courses, searchTerm, selectedCategory, selectedDifficulty, sortOrder])
 
-    // Pagination
     const totalPages = Math.ceil(
         filteredAndSortedCourses.length / coursesPerPage
     )
@@ -119,8 +106,8 @@ const CourseListPage = () => {
     }
 
     const handleEditCourse = (courseId) => {
-        // Navigate to edit course page
-        console.log('Edit course:', courseId)
+        console.log('Navigating to edit page for courseId:', courseId)
+        navigate(`/courses/edit/${courseId}`)
     }
 
     const handleDeleteCourse = (courseId) => {
@@ -140,11 +127,10 @@ const CourseListPage = () => {
         }
     }
 
-
     return (
         <div className="space-y-6">
             <div className="flex justify-between items-center">
-                <h1 className="text-3xl font-bold text-gray-900">
+                <h1 className="text-center text-3xl font-bold text-gray-900">
                     Course Management
                 </h1>
                 {selectedCourses.length > 0 && (
@@ -159,7 +145,6 @@ const CourseListPage = () => {
             {/* Search and Filters */}
             <div className="bg-white p-6 rounded-lg shadow-sm border">
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                    {/* Search */}
                     <div className="relative">
                         <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
                             🔍
@@ -173,7 +158,6 @@ const CourseListPage = () => {
                         />
                     </div>
 
-                    {/* Category Filter */}
                     <select
                         value={selectedCategory}
                         onChange={(e) => setSelectedCategory(e.target.value)}
@@ -186,7 +170,6 @@ const CourseListPage = () => {
                         ))}
                     </select>
 
-                    {/* Difficulty Filter */}
                     <select
                         value={selectedDifficulty}
                         onChange={(e) => setSelectedDifficulty(e.target.value)}
@@ -199,7 +182,6 @@ const CourseListPage = () => {
                         ))}
                     </select>
 
-                    {/* Sort */}
                     <select
                         value={sortOrder}
                         onChange={(e) => setSortOrder(e.target.value)}
@@ -212,7 +194,6 @@ const CourseListPage = () => {
 
             {/* Course Grid */}
             <div className="bg-white rounded-lg shadow-sm border">
-                {/* Select All Header */}
                 <div className="p-4 border-b">
                     <label className="flex items-center gap-3">
                         <input
@@ -232,7 +213,6 @@ const CourseListPage = () => {
                     </label>
                 </div>
 
-                {/* Course List */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 p-6">
                     {paginatedCourses.map((course) => (
                         <div
@@ -253,19 +233,35 @@ const CourseListPage = () => {
                                 <img
                                     src={course.thumbnail}
                                     alt={course.title}
-                                    className="w-10 object-cover rounded-lg flex-shrink-0"
+                                    className="w-10 object-cover rounded-lg flex-shrink-0 cursor-pointer"
+                                    onClick={() =>
+                                        navigate(
+                                            `/courses/${course.title.replace(
+                                                /\s+/g,
+                                                ''
+                                            )}`
+                                        )
+                                    }
                                 />
 
                                 <div className="flex-1">
                                     <div className="flex justify-between items-start">
-                                        <div>
+                                        <div
+                                            className="cursor-pointer"
+                                            onClick={() =>
+                                                navigate(
+                                                    `/courses/${course.title.replace(
+                                                        /\s+/g,
+                                                        ''
+                                                    )}`
+                                                )
+                                            }>
                                             <h3 className="font-semibold text-lg text-gray-900">
                                                 {course.title}
                                             </h3>
                                             <p className="text-gray-600 text-sm mt-1">
                                                 {course.description}
                                             </p>
-
                                             <div className="flex items-center gap-2 mt-2">
                                                 <span className="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">
                                                     {course.category}
@@ -315,7 +311,6 @@ const CourseListPage = () => {
                             )}{' '}
                             of {filteredAndSortedCourses.length} courses
                         </span>
-
                         <div className="flex items-center gap-2">
                             <button
                                 onClick={() =>
@@ -327,7 +322,6 @@ const CourseListPage = () => {
                                 className="p-2 border rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
                                 ←
                             </button>
-
                             <div className="flex gap-1">
                                 {[...Array(totalPages)].map((_, index) => (
                                     <button
@@ -344,7 +338,6 @@ const CourseListPage = () => {
                                     </button>
                                 ))}
                             </div>
-
                             <button
                                 onClick={() =>
                                     setCurrentPage((prev) =>
@@ -360,7 +353,6 @@ const CourseListPage = () => {
                 )}
             </div>
 
-            {/* Delete Confirmation Dialog */}
             {showDeleteDialog && (
                 <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
                     <div className="bg-white p-6 rounded-lg max-w-md w-full mx-4">
@@ -397,7 +389,7 @@ const CourseListPage = () => {
             </div>
 
             <div>
-                <Sidebar></Sidebar>
+                <Sidebar />
             </div>
         </div>
     )
