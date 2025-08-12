@@ -13,12 +13,13 @@ function NavBar() {
             <ul className="flex justify-between items-center">
                 {/* Left side (empty or add links here) */}
                 <div></div>
+                
 
                 {/* Right side */}
                 <li>
                     <NavLink
                         to="/login"
-                        className="px-4 py-2 rounded hover:bg-gray-600 transition-colors">
+                        className="text-xl px-4 py-2 rounded hover:bg-gray-600 transition-colors">
                         Logout
                     </NavLink>
                 </li>
