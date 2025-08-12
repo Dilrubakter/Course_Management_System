@@ -8,7 +8,7 @@ import Sidebar from '../dashboard/SideBar'
 
 const Dashboard = () => {
     return (
-        <div className="">
+        <div>
             <div>
                 <CourseStatistics></CourseStatistics>
             </div>
@@ -16,11 +16,10 @@ const Dashboard = () => {
             <div>
                 <AnalyticsCharts></AnalyticsCharts>
             </div>
-            
+
             <div>
                 <Sidebar></Sidebar>
             </div>
-            
         </div>
     )
 }
