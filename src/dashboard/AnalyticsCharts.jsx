@@ -14,46 +14,59 @@ import {
     BarChart3,
     Sparkles,
     Award,
-    Target
+    Target,
+    ArrowUpRight,
+    Zap,
+    Star
 } from 'lucide-react'
 
 const CourseDistributionChart = () => {
-    // Sample data with enhanced styling
+    // Enhanced data with modern styling
     const [data] = useState([
         {
             name: 'Programming',
             value: 35,
             count: 127,
             color: '#6366f1',
-            gradient: 'from-indigo-500 to-purple-600'
+            gradient: 'from-indigo-500 to-purple-600',
+            trend: '+12%',
+            emoji: '💻'
         },
         {
             name: 'Design',
             value: 22,
             count: 89,
             color: '#8b5cf6',
-            gradient: 'from-purple-500 to-pink-600'
+            gradient: 'from-purple-500 to-pink-600',
+            trend: '+8%',
+            emoji: '🎨'
         },
         {
             name: 'Business',
             value: 18,
             count: 76,
             color: '#06d6a0',
-            gradient: 'from-emerald-500 to-teal-600'
+            gradient: 'from-emerald-500 to-teal-600',
+            trend: '+15%',
+            emoji: '📊'
         },
         {
             name: 'Marketing',
             value: 15,
             count: 63,
             color: '#f59e0b',
-            gradient: 'from-amber-500 to-orange-600'
+            gradient: 'from-amber-500 to-orange-600',
+            trend: '+5%',
+            emoji: '📈'
         },
         {
             name: 'Data Science',
             value: 10,
             count: 41,
             color: '#ef4444',
-            gradient: 'from-red-500 to-pink-600'
+            gradient: 'from-red-500 to-pink-600',
+            trend: '+22%',
+            emoji: '🧮'
         }
     ])
 
@@ -71,9 +84,6 @@ const CourseDistributionChart = () => {
     const onPieLeave = () => {
         setActiveIndex(null)
     }
-
-    // Remove custom tooltip - we'll use glass effect only
-    const CustomTooltip = () => null
 
     const CustomLabel = ({
         cx,
@@ -98,10 +108,9 @@ const CourseDistributionChart = () => {
                 fill="white"
                 textAnchor={x > cx ? 'start' : 'end'}
                 dominantBaseline="central"
-                className="text-sm font-bold drop-shadow-lg"
+                className="text-sm font-bold"
                 style={{
-                    filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.3))',
-                    animation: `fadeIn 0.8s ease-out ${index * 0.2}s both`
+                    filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.5))'
                 }}>
                 {`${(percent * 100).toFixed(0)}%`}
             </text>
@@ -111,281 +120,672 @@ const CourseDistributionChart = () => {
     const totalCourses = data.reduce((sum, item) => sum + item.count, 0)
 
     return (
-        
-        <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 p-6">
+        <div
+            style={{
+                minHeight: '100vh',
+                background:
+                    'linear-gradient(135deg, #0f0f23 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%)',
+                padding: '24px',
+                fontFamily: 'system-ui, -apple-system, sans-serif'
+            }}>
+            {/* Floating background elements */}
             <div
-                className={`max-w-7xl mx-auto transform transition-all duration-1000 ${
-                    isVisible
-                        ? 'translate-y-0 opacity-100'
-                        : 'translate-y-8 opacity-0'
-                }`}>
-                {/* Floating Header */}
-                <div className="text-center mb-12 relative">
-                    <div className="absolute inset-0 bg-gradient-to-r from-indigo-600/10 to-purple-600/10 blur-3xl rounded-full"></div>
-                    <div className="relative">
-                        
-                        <h1 className="text-5xl font-black bg-gradient-to-r from-indigo-600 via-purple-600 to-teal-600 bg-clip-text text-transparent mb-4">
-                            Course Distribution
-                        </h1>
-                        <p className="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
-                            Discover insights across your educational portfolio
-                            with beautiful, interactive analytics
-                        </p>
-                    </div>
+                style={{
+                    position: 'absolute',
+                    top: '10%',
+                    left: '5%',
+                    width: '300px',
+                    height: '300px',
+                    background:
+                        'radial-gradient(circle, rgba(139, 92, 246, 0.3) 0%, rgba(139, 92, 246, 0.1) 50%, transparent 70%)',
+                    borderRadius: '50%',
+                    filter: 'blur(40px)',
+                    animation: 'float 6s ease-in-out infinite'
+                }}></div>
+
+            <div
+                style={{
+                    position: 'absolute',
+                    top: '30%',
+                    right: '5%',
+                    width: '250px',
+                    height: '250px',
+                    background:
+                        'radial-gradient(circle, rgba(6, 214, 160, 0.3) 0%, rgba(6, 214, 160, 0.1) 50%, transparent 70%)',
+                    borderRadius: '50%',
+                    filter: 'blur(40px)',
+                    animation: 'float 8s ease-in-out infinite reverse'
+                }}></div>
+
+            <div
+                style={{
+                    maxWidth: '1280px',
+                    margin: '0 auto',
+                    transform: isVisible ? 'translateY(0)' : 'translateY(32px)',
+                    opacity: isVisible ? 1 : 0,
+                    transition: 'all 1s ease-out'
+                }}>
+                {/* Modern Header */}
+                <div
+                    style={{
+                        textAlign: 'center',
+                        marginBottom: '64px',
+                        position: 'relative'
+                    }}>
+                    <h1
+                        style={{
+                            fontSize: '4rem',
+                            fontWeight: '900',
+                            background:
+                                'linear-gradient(135deg, #ffffff 0%, #e879f9 50%, #06b6d4 100%)',
+                            WebkitBackgroundClip: 'text',
+                            WebkitTextFillColor: 'transparent',
+                            backgroundClip: 'text',
+                            marginBottom: '16px',
+                            lineHeight: '1.1'
+                        }}>
+                        Course Distribution
+                    </h1>
+                    <p
+                        style={{
+                            fontSize: '20px',
+                            color: 'rgba(255, 255, 255, 0.7)',
+                            maxWidth: '600px',
+                            margin: '0 auto',
+                            lineHeight: '1.6'
+                        }}>
+                        Experience next-generation analytics with immersive data
+                        visualization
+                    </p>
                 </div>
 
-                <div className="grid xl:grid-cols-3 gap-8">
-                    {/* Enhanced Chart Section */}
-                    <div className="xl:col-span-2">
-                        <div className="bg-white/60 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/30 p-8 relative overflow-hidden">
-                            {/* Background Pattern */}
-                            <div className="absolute inset-0 opacity-5">
-                                <div className="absolute inset-0 bg-gradient-to-br from-indigo-500 to-purple-600"></div>
-                                <div
-                                    className="absolute inset-0"
-                                    style={{
-                                        backgroundImage:
-                                            'radial-gradient(circle at 2px 2px, rgba(255,255,255,0.5) 1px, transparent 0)',
-                                        backgroundSize: '20px 20px'
-                                    }}></div>
-                            </div>
+                <div
+                    style={{
+                        display: 'grid',
+                        gridTemplateColumns: '2fr 1fr',
+                        gap: '32px'
+                    }}>
+                    {/* Chart Section */}
+                    <div
+                        style={{
+                            backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                            backdropFilter: 'blur(20px)',
+                            borderRadius: '24px',
+                            border: '1px solid rgba(255, 255, 255, 0.1)',
+                            padding: '32px',
+                            position: 'relative',
+                            overflow: 'hidden'
+                        }}>
+                        {/* Grid pattern overlay */}
+                        <div
+                            style={{
+                                position: 'absolute',
+                                inset: 0,
+                                backgroundImage: `
+                                linear-gradient(rgba(6, 214, 160, 0.1) 1px, transparent 1px),
+                                linear-gradient(90deg, rgba(6, 214, 160, 0.1) 1px, transparent 1px)
+                            `,
+                                backgroundSize: '20px 20px',
+                                opacity: 0.3
+                            }}></div>
 
-                            <div className="relative">
-                                <div className="flex items-center gap-3 mb-8">
-                                    <div className="p-3 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl shadow-lg">
-                                        <BarChart3 className="w-7 h-7 text-white" />
-                                    </div>
-                                    <div>
-                                        <h2 className="text-2xl font-bold text-gray-800">
-                                            Interactive Distribution
-                                        </h2>
-                                        <p className="text-gray-600">
-                                            Hover over segments for detailed
-                                            insights
-                                        </p>
+                        <div style={{ position: 'relative', zIndex: 10 }}>
+                            <div
+                                style={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: '16px',
+                                    marginBottom: '32px'
+                                }}>
+                                <div
+                                    style={{
+                                        padding: '16px',
+                                        background:
+                                            'linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%)',
+                                        borderRadius: '16px',
+                                        boxShadow:
+                                            '0 10px 25px rgba(139, 92, 246, 0.3)'
+                                    }}>
+                                    <BarChart3
+                                        style={{
+                                            width: '32px',
+                                            height: '32px',
+                                            color: 'white'
+                                        }}
+                                    />
+                                </div>
+                                <div>
+                                    <h2
+                                        style={{
+                                            fontSize: '24px',
+                                            fontWeight: '700',
+                                            color: 'white',
+                                            margin: '0 0 4px 0'
+                                        }}>
+                                        Neural Analytics
+                                    </h2>
+                                    <p
+                                        style={{
+                                            color: 'rgba(255, 255, 255, 0.6)',
+                                            margin: 0,
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            gap: '8px'
+                                        }}>
+                                        <Zap
+                                            style={{
+                                                width: '16px',
+                                                height: '16px'
+                                            }}
+                                        />
+                                        Real-time data processing
+                                    </p>
+                                </div>
+                                <div style={{ marginLeft: 'auto' }}>
+                                    <div
+                                        style={{
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            gap: '8px',
+                                            padding: '4px 12px',
+                                            backgroundColor:
+                                                'rgba(16, 185, 129, 0.2)',
+                                            borderRadius: '50px',
+                                            border: '1px solid rgba(16, 185, 129, 0.3)'
+                                        }}>
+                                        <div
+                                            style={{
+                                                width: '8px',
+                                                height: '8px',
+                                                backgroundColor: '#10b981',
+                                                borderRadius: '50%',
+                                                animation: 'pulse 2s infinite'
+                                            }}></div>
+                                        <span
+                                            style={{
+                                                fontSize: '14px',
+                                                color: '#34d399',
+                                                fontWeight: '500'
+                                            }}>
+                                            Live
+                                        </span>
                                     </div>
                                 </div>
+                            </div>
 
-                                <div className="h-96 relative">
-                                    <ResponsiveContainer
-                                        width="100%"
-                                        height="100%">
-                                        <PieChart>
-                                            <defs>
-                                                {data.map((entry, index) => (
-                                                    <linearGradient
-                                                        key={`gradient-${index}`}
-                                                        id={`gradient-${index}`}
-                                                        x1="0%"
-                                                        y1="0%"
-                                                        x2="100%"
-                                                        y2="100%">
-                                                        <stop
-                                                            offset="0%"
-                                                            stopColor={
-                                                                entry.color
-                                                            }
-                                                            stopOpacity={0.8}
-                                                        />
-                                                        <stop
-                                                            offset="100%"
-                                                            stopColor={
-                                                                entry.color
-                                                            }
-                                                            stopOpacity={1}
-                                                        />
-                                                    </linearGradient>
-                                                ))}
-                                            </defs>
-                                            <Pie
-                                                data={data}
-                                                cx="50%"
-                                                cy="50%"
-                                                labelLine={false}
-                                                label={CustomLabel}
-                                                outerRadius={140}
-                                                innerRadius={60}
-                                                paddingAngle={2}
-                                                dataKey="value"
-                                                onMouseEnter={onPieEnter}
-                                                onMouseLeave={onPieLeave}
-                                                className="cursor-pointer">
-                                                {data.map((entry, index) => (
-                                                    <Cell
-                                                        key={`cell-${index}`}
-                                                        fill={`url(#gradient-${index})`}
-                                                        stroke={
-                                                            activeIndex ===
-                                                            index
-                                                                ? 'rgba(255,255,255,0.8)'
-                                                                : 'rgba(255,255,255,0.1)'
-                                                        }
-                                                        strokeWidth={
-                                                            activeIndex ===
-                                                            index
-                                                                ? 3
-                                                                : 1
-                                                        }
-                                                        className="transition-all duration-500"
-                                                        style={{
-                                                            filter:
-                                                                activeIndex ===
-                                                                index
-                                                                    ? 'drop-shadow(0 8px 32px rgba(0,0,0,0.3)) brightness(1.1)'
-                                                                    : 'drop-shadow(0 4px 15px rgba(0,0,0,0.1))',
-                                                            transform:
-                                                                activeIndex ===
-                                                                index
-                                                                    ? 'scale(1.05)'
-                                                                    : 'scale(1)',
-                                                            transformOrigin:
-                                                                'center',
-                                                            opacity:
-                                                                activeIndex ===
-                                                                index
-                                                                    ? 0.95
-                                                                    : 0.85
-                                                        }}
+                            <div
+                                style={{
+                                    height: '400px',
+                                    position: 'relative'
+                                }}>
+                                <ResponsiveContainer width="100%" height="100%">
+                                    <PieChart>
+                                        <defs>
+                                            {data.map((entry, index) => (
+                                                <linearGradient
+                                                    key={`gradient-${index}`}
+                                                    id={`gradient-${index}`}
+                                                    x1="0%"
+                                                    y1="0%"
+                                                    x2="100%"
+                                                    y2="100%">
+                                                    <stop
+                                                        offset="0%"
+                                                        stopColor={entry.color}
+                                                        stopOpacity={0.9}
                                                     />
-                                                ))}
-                                            </Pie>
-                                            <Tooltip content={null} />
-                                        </PieChart>
-                                    </ResponsiveContainer>
+                                                    <stop
+                                                        offset="100%"
+                                                        stopColor={entry.color}
+                                                        stopOpacity={1}
+                                                    />
+                                                </linearGradient>
+                                            ))}
+                                        </defs>
+                                        <Pie
+                                            data={data}
+                                            cx="50%"
+                                            cy="50%"
+                                            labelLine={false}
+                                            label={CustomLabel}
+                                            outerRadius={140}
+                                            innerRadius={60}
+                                            paddingAngle={2}
+                                            dataKey="value"
+                                            onMouseEnter={onPieEnter}
+                                            onMouseLeave={onPieLeave}>
+                                            {data.map((entry, index) => (
+                                                <Cell
+                                                    key={`cell-${index}`}
+                                                    fill={`url(#gradient-${index})`}
+                                                    stroke={
+                                                        activeIndex === index
+                                                            ? 'rgba(255,255,255,0.8)'
+                                                            : 'rgba(255,255,255,0.1)'
+                                                    }
+                                                    strokeWidth={
+                                                        activeIndex === index
+                                                            ? 3
+                                                            : 1
+                                                    }
+                                                    style={{
+                                                        filter:
+                                                            activeIndex ===
+                                                            index
+                                                                ? 'drop-shadow(0 0 20px rgba(255,255,255,0.3)) brightness(1.2)'
+                                                                : 'drop-shadow(0 4px 15px rgba(0,0,0,0.3))',
+                                                        transform:
+                                                            activeIndex ===
+                                                            index
+                                                                ? 'scale(1.05)'
+                                                                : 'scale(1)',
+                                                        transformOrigin:
+                                                            'center',
+                                                        transition:
+                                                            'all 0.3s ease'
+                                                    }}
+                                                />
+                                            ))}
+                                        </Pie>
+                                    </PieChart>
+                                </ResponsiveContainer>
 
-                                    {/* Center Circle Content */}
-                                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                                        <div className="text-center bg-white/80 backdrop-blur-sm rounded-full p-6 shadow-xl border border-white/40">
-                                            <div className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">
-                                                {totalCourses}
-                                            </div>
-                                            <div className="text-sm font-semibold text-gray-600 uppercase tracking-wider">
-                                                Total Courses
-                                            </div>
-                                        </div>
+                                {/* Center content */}
+                                <div
+                                    style={{
+                                        position: 'absolute',
+                                        top: '50%',
+                                        left: '50%',
+                                        transform: 'translate(-50%, -50%)',
+                                        textAlign: 'center',
+                                        backgroundColor: 'rgba(0, 0, 0, 0.4)',
+                                        backdropFilter: 'blur(10px)',
+                                        borderRadius: '50%',
+                                        padding: '32px',
+                                        border: '1px solid rgba(255, 255, 255, 0.2)'
+                                    }}>
+                                    <div
+                                        style={{
+                                            fontSize: '36px',
+                                            fontWeight: '900',
+                                            color: 'white',
+                                            marginBottom: '4px'
+                                        }}>
+                                        {totalCourses}
+                                    </div>
+                                    <div
+                                        style={{
+                                            fontSize: '12px',
+                                            fontWeight: '600',
+                                            color: 'rgba(255, 255, 255, 0.6)',
+                                            textTransform: 'uppercase',
+                                            letterSpacing: '2px'
+                                        }}>
+                                        Total Courses
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    {/* Enhanced Stats Section */}
-                    <div className="space-y-6">
-                        {/* Floating Stats Cards */}
-                        <div className="grid gap-4">
-                            {/* Total Courses Mega Card */}
-                            <div className="bg-gradient-to-br from-indigo-100 via-white-100 to-teal-500 rounded-3xl p-6 text-blue  shadow-2xl relative overflow-hidden transform hover:scale-105 transition-all duration-300">
-                                <div className="absolute inset-0 bg-white/10 backdrop-blur-sm"></div>
-                                <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -translate-y-16 translate-x-16"></div>
-                                <div className="absolute bottom-0 left-0 w-24 h-24 bg-white/5 rounded-full translate-y-12 -translate-x-12"></div>
+                    {/* Stats Section */}
+                    <div
+                        style={{
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: '24px'
+                        }}>
+                        {/* Total Portfolio Card */}
+                        <div
+                            style={{
+                                background:
+                                    'linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(6, 214, 160, 0.1) 100%)',
+                                backdropFilter: 'blur(20px)',
+                                borderRadius: '24px',
+                                padding: '24px',
+                                border: '1px solid rgba(255, 255, 255, 0.1)',
+                                position: 'relative',
+                                overflow: 'hidden',
+                                transition: 'transform 0.3s ease',
+                                cursor: 'pointer'
+                            }}
+                            onMouseEnter={(e) =>
+                                (e.target.style.transform = 'scale(1.02)')
+                            }
+                            onMouseLeave={(e) =>
+                                (e.target.style.transform = 'scale(1)')
+                            }>
+                            <div
+                                style={{
+                                    position: 'absolute',
+                                    top: '-64px',
+                                    right: '-64px',
+                                    width: '128px',
+                                    height: '128px',
+                                    background: 'rgba(139, 92, 246, 0.1)',
+                                    borderRadius: '50%'
+                                }}></div>
 
-                                <div className="relative flex items-center justify-between">
-                                    <div>
-                                        <div className="flex items-center gap-2 mb-2">
-                                            <BookOpen className="w-6 h-6" />
-                                            <span className="font-bold uppercase tracking-wider text-sm opacity-90">
-                                                Total Courses
-                                            </span>
-                                        </div>
-                                        <div className="text-4xl font-black mb-1">
-                                            {totalCourses}
-                                        </div>
-                                        <div className="text-sm opacity-80">
-                                            Across all categories
-                                        </div>
+                            <div
+                                style={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'space-between',
+                                    position: 'relative'
+                                }}>
+                                <div>
+                                    <div
+                                        style={{
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            gap: '12px',
+                                            marginBottom: '12px'
+                                        }}>
+                                        <BookOpen
+                                            style={{
+                                                width: '24px',
+                                                height: '24px',
+                                                color: '#06b6d4'
+                                            }}
+                                        />
+                                        <span
+                                            style={{
+                                                fontWeight: '700',
+                                                textTransform: 'uppercase',
+                                                fontSize: '14px',
+                                                color: 'rgba(255, 255, 255, 0.8)',
+                                                letterSpacing: '1px'
+                                            }}>
+                                            Total Portfolio
+                                        </span>
                                     </div>
-                                    <div className="p-4 bg-white/20 backdrop-blur-sm rounded-2xl">
-                                        <Target className="w-8 h-8" />
+                                    <div
+                                        style={{
+                                            fontSize: '48px',
+                                            fontWeight: '900',
+                                            color: 'white',
+                                            marginBottom: '8px'
+                                        }}>
+                                        {totalCourses}
+                                    </div>
+                                    <div
+                                        style={{
+                                            fontSize: '14px',
+                                            color: 'rgba(255, 255, 255, 0.6)',
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            gap: '8px'
+                                        }}>
+                                        <TrendingUp
+                                            style={{
+                                                width: '16px',
+                                                height: '16px',
+                                                color: '#10b981'
+                                            }}
+                                        />
+                                        +18% this quarter
                                     </div>
                                 </div>
+                                <div
+                                    style={{
+                                        padding: '16px',
+                                        backgroundColor:
+                                            'rgba(255, 255, 255, 0.1)',
+                                        backdropFilter: 'blur(10px)',
+                                        borderRadius: '16px',
+                                        border: '1px solid rgba(255, 255, 255, 0.2)'
+                                    }}>
+                                    <Target
+                                        style={{
+                                            width: '32px',
+                                            height: '32px',
+                                            color: '#a855f7'
+                                        }}
+                                    />
+                                </div>
                             </div>
+                        </div>
 
-                            {/* Top Performer Card */}
-                            <div className="bg-gradient-to-br from-indigo-100 via-white-600 to-teal-500 rounded-3xl p-6 text-blue shadow-2xl relative overflow-hidden transform hover:scale-105 transition-all duration-300">
-                                <div className="absolute inset-0 bg-white/10 backdrop-blur-sm"></div>
-                                <div className="relative flex items-center justify-between">
-                                    <div>
-                                        <div className="flex items-center gap-2 mb-2">
-                                            <Award className="w-5 h-5" />
-                                            <span className="font-bold uppercase tracking-wider text-xs opacity-90">
-                                                Top Category
-                                            </span>
-                                        </div>
-                                        <div className="text-2xl font-bold mb-1">
-                                            {data[0].name}
-                                        </div>
-                                        <div className="text-sm opacity-80">
-                                            {data[0].value}% market share
-                                        </div>
+                        {/* Top Category Card */}
+                        <div
+                            style={{
+                                background:
+                                    'linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(52, 211, 153, 0.1) 100%)',
+                                backdropFilter: 'blur(20px)',
+                                borderRadius: '24px',
+                                padding: '24px',
+                                border: '1px solid rgba(255, 255, 255, 0.1)',
+                                transition: 'transform 0.3s ease',
+                                cursor: 'pointer'
+                            }}
+                            onMouseEnter={(e) =>
+                                (e.target.style.transform = 'scale(1.02)')
+                            }
+                            onMouseLeave={(e) =>
+                                (e.target.style.transform = 'scale(1)')
+                            }>
+                            <div
+                                style={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'space-between'
+                                }}>
+                                <div>
+                                    <div
+                                        style={{
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            gap: '12px',
+                                            marginBottom: '12px'
+                                        }}>
+                                        <Award
+                                            style={{
+                                                width: '20px',
+                                                height: '20px',
+                                                color: '#fbbf24'
+                                            }}
+                                        />
+                                        <span
+                                            style={{
+                                                fontWeight: '700',
+                                                textTransform: 'uppercase',
+                                                fontSize: '12px',
+                                                color: 'rgba(255, 255, 255, 0.8)',
+                                                letterSpacing: '1px'
+                                            }}>
+                                            Leading Category
+                                        </span>
                                     </div>
-                                    <div className="text-right">
-                                        <div className="text-2xl font-black">
-                                            {data[0].count}
-                                        </div>
-                                        <div className="text-xs opacity-80">
-                                            courses
-                                        </div>
+                                    <div
+                                        style={{
+                                            fontSize: '24px',
+                                            fontWeight: '700',
+                                            color: 'white',
+                                            marginBottom: '4px',
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            gap: '8px'
+                                        }}>
+                                        <span style={{ fontSize: '20px' }}>
+                                            {data[0].emoji}
+                                        </span>
+                                        {data[0].name}
+                                    </div>
+                                    <div
+                                        style={{
+                                            fontSize: '14px',
+                                            color: 'rgba(255, 255, 255, 0.6)',
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            gap: '8px'
+                                        }}>
+                                        <ArrowUpRight
+                                            style={{
+                                                width: '16px',
+                                                height: '16px',
+                                                color: '#10b981'
+                                            }}
+                                        />
+                                        {data[0].trend} growth
+                                    </div>
+                                </div>
+                                <div style={{ textAlign: 'right' }}>
+                                    <div
+                                        style={{
+                                            fontSize: '32px',
+                                            fontWeight: '900',
+                                            color: 'white'
+                                        }}>
+                                        {data[0].count}
+                                    </div>
+                                    <div
+                                        style={{
+                                            fontSize: '12px',
+                                            color: 'rgba(255, 255, 255, 0.6)'
+                                        }}>
+                                        courses
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        {/* Enhanced Category List */}
-                        <div className="bg-white/60 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/30 p-6">
-                            <h3 className="font-bold text-xl text-gray-800 mb-6 flex items-center gap-3">
-                                <div className="p-2 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl">
-                                    <TrendingUp className="w-5 h-5 text-white" />
+                        {/* Category Breakdown */}
+                        <div
+                            style={{
+                                backgroundColor: 'rgba(0, 0, 0, 0.2)',
+                                backdropFilter: 'blur(20px)',
+                                borderRadius: '24px',
+                                border: '1px solid rgba(255, 255, 255, 0.1)',
+                                padding: '24px'
+                            }}>
+                            <h3
+                                style={{
+                                    fontWeight: '700',
+                                    fontSize: '20px',
+                                    color: 'white',
+                                    marginBottom: '24px',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: '12px'
+                                }}>
+                                <div
+                                    style={{
+                                        padding: '12px',
+                                        background:
+                                            'linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%)',
+                                        borderRadius: '12px'
+                                    }}>
+                                    <TrendingUp
+                                        style={{
+                                            width: '20px',
+                                            height: '20px',
+                                            color: 'white'
+                                        }}
+                                    />
                                 </div>
-                                Category Breakdown
+                                Neural Breakdown
                             </h3>
 
-                            <div className="space-y-3">
+                            <div
+                                style={{
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    gap: '16px'
+                                }}>
                                 {data.map((item, index) => (
                                     <div
                                         key={item.name}
-                                        className={`group flex items-center justify-between p-4 rounded-2xl transition-all duration-300 cursor-pointer hover:shadow-lg hover:-translate-y-1 ${
-                                            activeIndex === index
-                                                ? 'bg-gradient-to-r from-white to-gray-50 shadow-xl border-2 border-indigo-200'
-                                                : 'bg-white/40 hover:bg-white/60 border border-white/30'
-                                        }`}
+                                        style={{
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'space-between',
+                                            padding: '20px',
+                                            borderRadius: '16px',
+                                            transition: 'all 0.3s ease',
+                                            cursor: 'pointer',
+                                            backgroundColor:
+                                                activeIndex === index
+                                                    ? 'rgba(255, 255, 255, 0.1)'
+                                                    : 'rgba(255, 255, 255, 0.05)',
+                                            border:
+                                                activeIndex === index
+                                                    ? '1px solid rgba(255, 255, 255, 0.2)'
+                                                    : '1px solid rgba(255, 255, 255, 0.05)',
+                                            transform:
+                                                activeIndex === index
+                                                    ? 'translateY(-2px)'
+                                                    : 'translateY(0)'
+                                        }}
                                         onMouseEnter={() =>
                                             setActiveIndex(index)
                                         }
                                         onMouseLeave={() =>
                                             setActiveIndex(null)
-                                        }
-                                        style={{
-                                            animationDelay: `${index * 0.1}s`
-                                        }}>
-                                        <div className="flex items-center gap-4">
-                                            <div className="relative">
-                                                <div
-                                                    className={`w-6 h-6 rounded-full shadow-lg transition-all duration-300 ${
+                                        }>
+                                        <div
+                                            style={{
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                gap: '16px'
+                                            }}>
+                                            <div
+                                                style={{
+                                                    width: '32px',
+                                                    height: '32px',
+                                                    borderRadius: '50%',
+                                                    backgroundColor: item.color,
+                                                    display: 'flex',
+                                                    alignItems: 'center',
+                                                    justifyContent: 'center',
+                                                    fontSize: '16px',
+                                                    transition:
+                                                        'transform 0.3s ease',
+                                                    transform:
                                                         activeIndex === index
-                                                            ? 'scale-125 shadow-xl'
-                                                            : ''
-                                                    }`}
-                                                    style={{
-                                                        backgroundColor:
-                                                            item.color
-                                                    }}
-                                                />
-                                                {activeIndex === index && (
-                                                    <div
-                                                        className="absolute inset-0 w-6 h-6 rounded-full animate-ping"
-                                                        style={{
-                                                            backgroundColor:
-                                                                item.color,
-                                                            opacity: 0.3
-                                                        }}
-                                                    />
-                                                )}
+                                                            ? 'scale(1.2)'
+                                                            : 'scale(1)'
+                                                }}>
+                                                {item.emoji}
                                             </div>
                                             <div>
-                                                <div className="font-bold text-gray-800 group-hover:text-indigo-700 transition-colors">
+                                                <div
+                                                    style={{
+                                                        fontWeight: '700',
+                                                        color: 'white',
+                                                        marginBottom: '4px',
+                                                        display: 'flex',
+                                                        alignItems: 'center',
+                                                        gap: '8px'
+                                                    }}>
                                                     {item.name}
+                                                    <span
+                                                        style={{
+                                                            fontSize: '12px',
+                                                            padding: '2px 8px',
+                                                            backgroundColor:
+                                                                'rgba(16, 185, 129, 0.2)',
+                                                            color: '#34d399',
+                                                            borderRadius:
+                                                                '50px',
+                                                            border: '1px solid rgba(16, 185, 129, 0.3)'
+                                                        }}>
+                                                        {item.trend}
+                                                    </span>
                                                 </div>
-                                                <div className="text-sm text-gray-500">
+                                                <div
+                                                    style={{
+                                                        fontSize: '14px',
+                                                        color: 'rgba(255, 255, 255, 0.6)',
+                                                        display: 'flex',
+                                                        alignItems: 'center',
+                                                        gap: '8px'
+                                                    }}>
+                                                    <Star
+                                                        style={{
+                                                            width: '12px',
+                                                            height: '12px'
+                                                        }}
+                                                    />
                                                     {(
                                                         (item.count /
                                                             totalCourses) *
@@ -396,11 +796,27 @@ const CourseDistributionChart = () => {
                                             </div>
                                         </div>
 
-                                        <div className="text-right">
-                                            <div className="text-2xl font-black text-gray-800 group-hover:text-indigo-700 transition-colors">
+                                        <div style={{ textAlign: 'right' }}>
+                                            <div
+                                                style={{
+                                                    fontSize: '24px',
+                                                    fontWeight: '900',
+                                                    color: 'white'
+                                                }}>
                                                 {item.count}
                                             </div>
-                                            <div className="text-sm font-semibold text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">
+                                            <div
+                                                style={{
+                                                    fontSize: '14px',
+                                                    fontWeight: '600',
+                                                    background:
+                                                        'linear-gradient(135deg, #a855f7 0%, #06b6d4 100%)',
+                                                    WebkitBackgroundClip:
+                                                        'text',
+                                                    WebkitTextFillColor:
+                                                        'transparent',
+                                                    backgroundClip: 'text'
+                                                }}>
                                                 {item.value}%
                                             </div>
                                         </div>
@@ -413,14 +829,23 @@ const CourseDistributionChart = () => {
             </div>
 
             <style jsx>{`
-                @keyframes fadeIn {
-                    from {
-                        opacity: 0;
-                        transform: translateY(20px);
+                @keyframes float {
+                    0%,
+                    100% {
+                        transform: translateY(0px) rotate(0deg);
                     }
-                    to {
+                    50% {
+                        transform: translateY(-20px) rotate(5deg);
+                    }
+                }
+
+                @keyframes pulse {
+                    0%,
+                    100% {
                         opacity: 1;
-                        transform: translateY(0);
+                    }
+                    50% {
+                        opacity: 0.5;
                     }
                 }
             `}</style>

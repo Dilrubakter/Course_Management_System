@@ -21,19 +21,31 @@ import {
     AlertCircle,
     TrendingUp,
     Star,
-    Target
+    Target,
+    Zap,
+    Award,
+    Activity,
+    BarChart3
 } from 'lucide-react'
-
 
 const CourseStatistics = () => {
     const [animationDelay, setAnimationDelay] = useState(0)
+    const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
 
     useEffect(() => {
         const timer = setTimeout(() => setAnimationDelay(1), 100)
         return () => clearTimeout(timer)
     }, [])
 
-    // Sample data with enhanced metrics
+    useEffect(() => {
+        const handleMouseMove = (e) => {
+            setMousePosition({ x: e.clientX, y: e.clientY })
+        }
+        window.addEventListener('mousemove', handleMouseMove)
+        return () => window.removeEventListener('mousemove', handleMouseMove)
+    }, [])
+
+    // Enhanced sample data
     const courseData = {
         totalCourses: 156,
         categoriesData: [
@@ -41,37 +53,43 @@ const CourseStatistics = () => {
                 name: 'Programming',
                 count: 45,
                 color: '#6366F1',
-                gradient: 'from-indigo-400 to-purple-600'
+                gradient: 'from-indigo-400 to-purple-600',
+                emoji: '💻'
             },
             {
                 name: 'Design',
                 count: 32,
                 color: '#10B981',
-                gradient: 'from-emerald-400 to-teal-600'
+                gradient: 'from-emerald-400 to-teal-600',
+                emoji: '🎨'
             },
             {
                 name: 'Marketing',
                 count: 28,
                 color: '#F59E0B',
-                gradient: 'from-amber-400 to-orange-600'
+                gradient: 'from-amber-400 to-orange-600',
+                emoji: '📈'
             },
             {
                 name: 'Business',
                 count: 24,
                 color: '#EF4444',
-                gradient: 'from-red-400 to-pink-600'
+                gradient: 'from-red-400 to-pink-600',
+                emoji: '📊'
             },
             {
                 name: 'Data Science',
                 count: 18,
                 color: '#8B5CF6',
-                gradient: 'from-violet-400 to-purple-600'
+                gradient: 'from-violet-400 to-purple-600',
+                emoji: '🧮'
             },
             {
                 name: 'Photography',
                 count: 9,
                 color: '#EC4899',
-                gradient: 'from-pink-400 to-rose-600'
+                gradient: 'from-pink-400 to-rose-600',
+                emoji: '📸'
             }
         ],
         completionData: [
@@ -79,19 +97,22 @@ const CourseStatistics = () => {
                 status: 'Completed',
                 count: 89,
                 percentage: 57,
-                color: '#10B981'
+                color: '#10B981',
+                emoji: '✅'
             },
             {
                 status: 'In Progress',
                 count: 45,
                 percentage: 29,
-                color: '#F59E0B'
+                color: '#F59E0B',
+                emoji: '⏳'
             },
             {
                 status: 'Not Started',
                 count: 22,
                 percentage: 14,
-                color: '#EF4444'
+                color: '#EF4444',
+                emoji: '🎯'
             }
         ],
         trendData: [
@@ -116,35 +137,82 @@ const CourseStatistics = () => {
     }) => {
         return (
             <div
-                className={`
-          relative group transform transition-all duration-500 ease-out
-          ${
-              animationDelay
-                  ? 'translate-y-0 opacity-100'
-                  : 'translate-y-4 opacity-0'
-          }
-          hover:scale-102
-        `}
-                style={{ transitionDelay: `${index * 100}ms` }}>
+                style={{
+                    position: 'relative',
+                    transform: animationDelay
+                        ? 'translateY(0)'
+                        : 'translateY(16px)',
+                    opacity: animationDelay ? 1 : 0,
+                    transition: `all 0.5s ease-out ${index * 100}ms`,
+                    cursor: 'pointer'
+                }}
+                onMouseEnter={(e) => {
+                    e.target.style.transform = 'translateY(-4px) scale(1.02)'
+                }}
+                onMouseLeave={(e) => {
+                    e.target.style.transform = 'translateY(0) scale(1)'
+                }}>
                 {/* Glassmorphism background */}
-                <div className="absolute inset-0 bg-white/20 backdrop-blur-xl rounded-2xl border border-white/30 shadow-2xl"></div>
+                <div
+                    style={{
+                        position: 'absolute',
+                        inset: 0,
+                        backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                        backdropFilter: 'blur(20px)',
+                        borderRadius: '20px',
+                        border: '1px solid rgba(255, 255, 255, 0.1)',
+                        boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3)'
+                    }}></div>
 
                 {/* Gradient overlay */}
                 <div
-                    className={`absolute inset-0 bg-gradient-to-br ${gradient} opacity-5 rounded-2xl`}></div>
+                    style={{
+                        position: 'absolute',
+                        inset: 0,
+                        background: `linear-gradient(135deg, ${color}20, transparent)`,
+                        borderRadius: '20px',
+                        opacity: 0.3
+                    }}></div>
 
                 {/* Content */}
-                <div className="relative p-6 h-full">
-                    <div className="flex items-start justify-between mb-4">
-                        <div className="flex-1">
-                            <p className="text-sm font-medium text-gray-600 mb-1">
+                <div
+                    style={{
+                        position: 'relative',
+                        padding: '24px',
+                        height: '100%'
+                    }}>
+                    <div
+                        style={{
+                            display: 'flex',
+                            alignItems: 'flex-start',
+                            justifyContent: 'space-between',
+                            marginBottom: '16px'
+                        }}>
+                        <div style={{ flex: 1 }}>
+                            <p
+                                style={{
+                                    fontSize: '14px',
+                                    fontWeight: '500',
+                                    color: 'rgba(255, 255, 255, 0.7)',
+                                    marginBottom: '4px'
+                                }}>
                                 {title}
                             </p>
-                            <p className="text-3xl font-bold bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-transparent">
+                            <p
+                                style={{
+                                    fontSize: '32px',
+                                    fontWeight: '900',
+                                    color: 'white',
+                                    marginBottom: '4px'
+                                }}>
                                 {value}
                             </p>
                             {subtitle && (
-                                <p className="text-sm text-gray-500 mt-1">
+                                <p
+                                    style={{
+                                        fontSize: '14px',
+                                        color: 'rgba(255, 255, 255, 0.6)'
+                                    }}>
                                     {subtitle}
                                 </p>
                             )}
@@ -152,23 +220,58 @@ const CourseStatistics = () => {
 
                         {/* Animated icon */}
                         <div
-                            className={`
-              relative p-3 rounded-2xl bg-gradient-to-br ${gradient} shadow-lg
-              transform transition-all duration-300 group-hover:rotate-6 group-hover:scale-110
-            `}>
-                            <Icon className="w-8 h-8 text-white mb-4" />
-                            <div className="absolute inset-0 rounded-2xl bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            style={{
+                                position: 'relative',
+                                padding: '12px',
+                                borderRadius: '16px',
+                                background: `linear-gradient(135deg, ${color}, ${color}dd)`,
+                                boxShadow: `0 8px 25px ${color}40`,
+                                transition: 'all 0.3s ease'
+                            }}>
+                            <Icon
+                                style={{
+                                    width: '28px',
+                                    height: '28px',
+                                    color: 'white'
+                                }}
+                            />
+                            <div
+                                style={{
+                                    position: 'absolute',
+                                    inset: 0,
+                                    borderRadius: '16px',
+                                    background: 'rgba(255, 255, 255, 0.2)',
+                                    opacity: 0,
+                                    transition: 'opacity 0.3s ease'
+                                }}></div>
                         </div>
                     </div>
 
                     {/* Trend indicator */}
                     {trend && (
-                        <div className="flex items-center text-xs">
-                            <TrendingUp className="w-3 h-3 text-green-500 mr-1" />
-                            <span className="text-green-600 font-medium">
+                        <div
+                            style={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                fontSize: '12px'
+                            }}>
+                            <TrendingUp
+                                style={{
+                                    width: '12px',
+                                    height: '12px',
+                                    color: '#10b981',
+                                    marginRight: '4px'
+                                }}
+                            />
+                            <span
+                                style={{ color: '#34d399', fontWeight: '600' }}>
                                 +{trend}%
                             </span>
-                            <span className="text-gray-500 ml-1">
+                            <span
+                                style={{
+                                    color: 'rgba(255, 255, 255, 0.5)',
+                                    marginLeft: '4px'
+                                }}>
                                 vs last month
                             </span>
                         </div>
@@ -177,26 +280,81 @@ const CourseStatistics = () => {
 
                 {/* Hover glow effect */}
                 <div
-                    className="
-          absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-20 transition-opacity duration-300
-          bg-gradient-to-br from-gray-400 to-gray-600 blur-xl transform scale-105 -z-10
-        "></div>
+                    style={{
+                        position: 'absolute',
+                        inset: 0,
+                        borderRadius: '20px',
+                        background: `linear-gradient(135deg, ${color}40, transparent)`,
+                        opacity: 0,
+                        transition: 'opacity 0.3s ease',
+                        filter: 'blur(10px)',
+                        transform: 'scale(1.05)',
+                        zIndex: -1
+                    }}></div>
             </div>
         )
     }
 
     const ModernChart = ({ children, title, icon: Icon }) => (
-        <div className="relative group">
+        <div style={{ position: 'relative' }}>
             {/* Glassmorphism background */}
-            <div className="absolute inset-0 bg-white/30 backdrop-blur-xl rounded-3xl border border-white/40 shadow-2xl"></div>
+            <div
+                style={{
+                    position: 'absolute',
+                    inset: 0,
+                    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                    backdropFilter: 'blur(20px)',
+                    borderRadius: '24px',
+                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                    boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3)'
+                }}></div>
+
+            {/* Grid pattern overlay */}
+            <div
+                style={{
+                    position: 'absolute',
+                    inset: 0,
+                    backgroundImage: `
+                    linear-gradient(rgba(6, 214, 160, 0.1) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(6, 214, 160, 0.1) 1px, transparent 1px)
+                `,
+                    backgroundSize: '20px 20px',
+                    opacity: 0.3,
+                    borderRadius: '24px'
+                }}></div>
 
             {/* Content */}
-            <div className="relative p-8">
-                <div className="flex items-center mb-6">
-                    <div className="p-2 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 mr-3">
-                        <Icon className="w-5 h-5 text-white" />
+            <div style={{ position: 'relative', padding: '32px' }}>
+                <div
+                    style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        marginBottom: '24px'
+                    }}>
+                    <div
+                        style={{
+                            padding: '12px',
+                            borderRadius: '12px',
+                            background:
+                                'linear-gradient(135deg, #8b5cf6, #06b6d4)',
+                            marginRight: '12px',
+                            boxShadow: '0 8px 25px rgba(139, 92, 246, 0.3)'
+                        }}>
+                        <Icon
+                            style={{
+                                width: '20px',
+                                height: '20px',
+                                color: 'white'
+                            }}
+                        />
                     </div>
-                    <h2 className="text-xl font-bold bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-transparent">
+                    <h2
+                        style={{
+                            fontSize: '20px',
+                            fontWeight: '700',
+                            color: 'white',
+                            margin: 0
+                        }}>
                         {title}
                     </h2>
                 </div>
@@ -206,43 +364,135 @@ const CourseStatistics = () => {
     )
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 relative overflow-hidden">
+        <div
+            style={{
+                minHeight: '100vh',
+                background:
+                    'linear-gradient(135deg, #0f0f23 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%)',
+                position: 'relative',
+                overflow: 'hidden',
+                fontFamily: 'system-ui, -apple-system, sans-serif'
+            }}>
             {/* Animated background elements */}
-            <div className="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
-                <div className="absolute top-20 left-20 w-72 h-72 bg-gradient-to-r from-blue-400/20 to-purple-600/20 rounded-full mix-blend-multiply filter blur-xl animate-pulse"></div>
-                <div className="absolute top-40 right-20 w-72 h-72 bg-gradient-to-r from-purple-400/20 to-pink-600/20 rounded-full mix-blend-multiply filter blur-xl animate-pulse delay-700"></div>
-                <div className="absolute -bottom-8 left-40 w-72 h-72 bg-gradient-to-r from-emerald-400/20 to-blue-600/20 rounded-full mix-blend-multiply filter blur-xl animate-pulse delay-1000"></div>
-            </div>
+            <div
+                style={{
+                    position: 'absolute',
+                    top: '5%',
+                    left: '5%',
+                    width: '300px',
+                    height: '300px',
+                    background:
+                        'radial-gradient(circle, rgba(139, 92, 246, 0.3) 0%, rgba(139, 92, 246, 0.1) 50%, transparent 70%)',
+                    borderRadius: '50%',
+                    filter: 'blur(40px)',
+                    animation: 'float 6s ease-in-out infinite'
+                }}></div>
 
-            <div className="p-8 max-w-7xl mx-auto relative z-10">
-                {/* Header with modern typography */}
-                <div className="mb-12 text-center">
-                    <h1 className="text-5xl font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent mb-4">
+            <div
+                style={{
+                    position: 'absolute',
+                    top: '30%',
+                    right: '5%',
+                    width: '250px',
+                    height: '250px',
+                    background:
+                        'radial-gradient(circle, rgba(6, 214, 160, 0.3) 0%, rgba(6, 214, 160, 0.1) 50%, transparent 70%)',
+                    borderRadius: '50%',
+                    filter: 'blur(40px)',
+                    animation: 'float 8s ease-in-out infinite reverse'
+                }}></div>
+
+            <div
+                style={{
+                    position: 'absolute',
+                    bottom: '10%',
+                    left: '30%',
+                    width: '200px',
+                    height: '200px',
+                    background:
+                        'radial-gradient(circle, rgba(236, 72, 153, 0.3) 0%, rgba(236, 72, 153, 0.1) 50%, transparent 70%)',
+                    borderRadius: '50%',
+                    filter: 'blur(40px)',
+                    animation: 'float 10s ease-in-out infinite'
+                }}></div>
+
+            {/* Cursor follower */}
+            <div
+                style={{
+                    position: 'fixed',
+                    width: '24px',
+                    height: '24px',
+                    border: '2px solid #a855f7',
+                    borderRadius: '50%',
+                    pointerEvents: 'none',
+                    zIndex: 9999,
+                    mixBlendMode: 'difference',
+                    transition: 'transform 0.15s ease',
+                    left: mousePosition.x - 12,
+                    top: mousePosition.y - 12
+                }}></div>
+
+            <div
+                style={{
+                    padding: '32px',
+                    maxWidth: '1280px',
+                    margin: '0 auto',
+                    position: 'relative',
+                    zIndex: 10
+                }}>
+                {/* Ultra Modern Header */}
+                <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+                    <h1
+                        style={{
+                            fontSize: '4rem',
+                            fontWeight: '900',
+                            background:
+                                'linear-gradient(135deg, #ffffff 0%, #e879f9 50%, #06b6d4 100%)',
+                            WebkitBackgroundClip: 'text',
+                            WebkitTextFillColor: 'transparent',
+                            backgroundClip: 'text',
+                            marginBottom: '16px',
+                            lineHeight: '1.1'
+                        }}>
                         Course Analytics
                     </h1>
-                    <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-                        Comprehensive insights into learning progress and course
-                        performance
+                    <p
+                        style={{
+                            fontSize: '20px',
+                            color: 'rgba(255, 255, 255, 0.7)',
+                            maxWidth: '600px',
+                            margin: '0 auto',
+                            lineHeight: '1.6'
+                        }}>
+                        Comprehensive insights into learning progress and
+                        performance metrics
                     </p>
                 </div>
 
                 {/* Enhanced Summary Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div
+                    style={{
+                        display: 'grid',
+                        gridTemplateColumns:
+                            'repeat(auto-fit, minmax(280px, 1fr))',
+                        gap: '32px',
+                        marginBottom: '48px'
+                    }}>
                     <StatCard
                         icon={Book}
                         title="Total Courses"
                         value={courseData.totalCourses}
                         subtitle="Available for learning"
-                        gradient="from-blue-500 to-indigo-600"
+                        color="#6366f1"
                         index={0}
                         trend={12}
                     />
                     <StatCard
-                        icon={Clock}
+                        icon={CheckCircle}
                         title="Completed"
                         value={courseData.completionData[0].count}
                         subtitle={`${courseData.completionData[0].percentage}% success rate`}
-                        gradient="from-emerald-500 to-teal-600"
+                        color="#10b981"
                         index={1}
                         trend={8}
                     />
@@ -251,7 +501,7 @@ const CourseStatistics = () => {
                         title="In Progress"
                         value={courseData.completionData[1].count}
                         subtitle="Active learners"
-                        gradient="from-amber-500 to-orange-600"
+                        color="#f59e0b"
                         index={2}
                         trend={15}
                     />
@@ -260,238 +510,274 @@ const CourseStatistics = () => {
                         title="Enrollment Rate"
                         value="86%"
                         subtitle="This quarter"
-                        gradient="from-violet-500 to-purple-600"
+                        color="#8b5cf6"
                         index={3}
                         trend={5}
                     />
                 </div>
 
                 {/* Modern Charts Grid */}
-                <div className="grid grid-cols-1 xl:grid-cols-3 gap-8 mb-8">
+                <div
+                    style={{
+                        display: 'grid',
+                        gridTemplateColumns: '2fr 1fr',
+                        gap: '32px',
+                        marginBottom: '32px'
+                    }}>
                     {/* Enhanced Category Chart */}
-                    <div className="xl:col-span-2">
-                        <ModernChart title="Course Distribution" icon={Users}>
-                            <div className="h-80">
-                                <ResponsiveContainer width="100%" height="100%">
-                                    <BarChart
-                                        data={courseData.categoriesData}
-                                        margin={{
-                                            top: 20,
-                                            right: 30,
-                                            left: 20,
-                                            bottom: 60
-                                        }}>
-                                        <defs>
-                                            {courseData.categoriesData.map(
-                                                (entry, index) => (
-                                                    <linearGradient
-                                                        key={index}
-                                                        id={`gradient-${index}`}
-                                                        x1="0"
-                                                        y1="0"
-                                                        x2="0"
-                                                        y2="1">
-                                                        <stop
-                                                            offset="0%"
-                                                            stopColor={
-                                                                entry.color
-                                                            }
-                                                            stopOpacity={0.8}
-                                                        />
-                                                        <stop
-                                                            offset="100%"
-                                                            stopColor={
-                                                                entry.color
-                                                            }
-                                                            stopOpacity={0.3}
-                                                        />
-                                                    </linearGradient>
-                                                )
-                                            )}
-                                        </defs>
-                                        <CartesianGrid
-                                            strokeDasharray="3 3"
-                                            stroke="#f0f0f0"
-                                        />
-                                        <XAxis
-                                            dataKey="name"
-                                            angle={-45}
-                                            textAnchor="end"
-                                            height={80}
-                                            fontSize={12}
-                                            stroke="#666"
-                                        />
-                                        <YAxis stroke="#666" />
-                                        <Tooltip
-                                            formatter={(value, name, props) => [
-                                                value,
-                                                'Courses'
-                                            ]}
-                                            labelFormatter={(label) =>
-                                                `Status: ${label}`
-                                            }
-                                            contentStyle={{
-                                                backgroundColor:
-                                                    'rgba(255, 255, 255, 0.95)',
-                                                backdropFilter: 'blur(10px)',
-                                                border: 'none',
-                                                borderRadius: '12px',
-                                                boxShadow:
-                                                    '0 8px 32px rgba(0, 0, 0, 0.1)',
-                                                color: '#374151'
-                                            }}
-                                            labelStyle={{
-                                                color: '#111827',
-                                                fontWeight: '600'
-                                            }}
-                                            itemStyle={{ color: '#374151' }}
-                                        />
-                                        <Bar
-                                            dataKey="count"
-                                            radius={[8, 8, 0, 0]}
-                                            stroke="none">
-                                            {courseData.categoriesData.map(
-                                                (entry, index) => (
-                                                    <Cell
-                                                        key={`cell-${index}`}
-                                                        fill={`url(#gradient-${index})`}
+                    <ModernChart
+                        title="Neural Course Distribution"
+                        icon={BarChart3}>
+                        <div style={{ height: '400px' }}>
+                            <ResponsiveContainer width="100%" height="100%">
+                                <BarChart
+                                    data={courseData.categoriesData}
+                                    margin={{
+                                        top: 20,
+                                        right: 30,
+                                        left: 20,
+                                        bottom: 60
+                                    }}>
+                                    <defs>
+                                        {courseData.categoriesData.map(
+                                            (entry, index) => (
+                                                <linearGradient
+                                                    key={index}
+                                                    id={`gradient-${index}`}
+                                                    x1="0"
+                                                    y1="0"
+                                                    x2="0"
+                                                    y2="1">
+                                                    <stop
+                                                        offset="0%"
+                                                        stopColor={entry.color}
+                                                        stopOpacity={0.9}
                                                     />
-                                                )
-                                            )}
-                                        </Bar>
-                                    </BarChart>
-                                </ResponsiveContainer>
-                            </div>
-                        </ModernChart>
-                    </div>
+                                                    <stop
+                                                        offset="100%"
+                                                        stopColor={entry.color}
+                                                        stopOpacity={0.4}
+                                                    />
+                                                </linearGradient>
+                                            )
+                                        )}
+                                    </defs>
+                                    <CartesianGrid
+                                        strokeDasharray="3 3"
+                                        stroke="rgba(255,255,255,0.1)"
+                                    />
+                                    <XAxis
+                                        dataKey="name"
+                                        angle={-45}
+                                        textAnchor="end"
+                                        height={80}
+                                        fontSize={12}
+                                        stroke="rgba(255,255,255,0.7)"
+                                    />
+                                    <YAxis stroke="rgba(255,255,255,0.7)" />
+                                    <Tooltip
+                                        formatter={(value) => [
+                                            value,
+                                            'Courses'
+                                        ]}
+                                        contentStyle={{
+                                            backgroundColor:
+                                                'rgba(0, 0, 0, 0.8)',
+                                            backdropFilter: 'blur(20px)',
+                                            border: '1px solid rgba(255, 255, 255, 0.2)',
+                                            borderRadius: '12px',
+                                            boxShadow:
+                                                '0 8px 32px rgba(0, 0, 0, 0.5)',
+                                            color: 'white'
+                                        }}
+                                        labelStyle={{
+                                            color: 'white',
+                                            fontWeight: '600'
+                                        }}
+                                    />
+                                    <Bar
+                                        dataKey="count"
+                                        radius={[8, 8, 0, 0]}
+                                        stroke="none">
+                                        {courseData.categoriesData.map(
+                                            (entry, index) => (
+                                                <Cell
+                                                    key={`cell-${index}`}
+                                                    fill={`url(#gradient-${index})`}
+                                                />
+                                            )
+                                        )}
+                                    </Bar>
+                                </BarChart>
+                            </ResponsiveContainer>
+                        </div>
+                    </ModernChart>
 
                     {/* Modern Completion Donut */}
-                    <div>
-                        <ModernChart
-                            title="Completion Status"
-                            icon={CheckCircle}>
-                            <div className="h-80 flex flex-col items-center justify-center">
-                                <ResponsiveContainer width="100%" height="70%">
-                                    <PieChart>
-                                        <defs>
-                                            <linearGradient
-                                                id="completed"
-                                                x1="0"
-                                                y1="0"
-                                                x2="0"
-                                                y2="1">
-                                                <stop
-                                                    offset="0%"
-                                                    stopColor="#10B981"
-                                                    stopOpacity={0.8}
-                                                />
-                                                <stop
-                                                    offset="100%"
-                                                    stopColor="#059669"
-                                                    stopOpacity={1}
-                                                />
-                                            </linearGradient>
-                                            <linearGradient
-                                                id="progress"
-                                                x1="0"
-                                                y1="0"
-                                                x2="0"
-                                                y2="1">
-                                                <stop
-                                                    offset="0%"
-                                                    stopColor="#F59E0B"
-                                                    stopOpacity={0.8}
-                                                />
-                                                <stop
-                                                    offset="100%"
-                                                    stopColor="#D97706"
-                                                    stopOpacity={1}
-                                                />
-                                            </linearGradient>
-                                            <linearGradient
-                                                id="notStarted"
-                                                x1="0"
-                                                y1="0"
-                                                x2="0"
-                                                y2="1">
-                                                <stop
-                                                    offset="0%"
-                                                    stopColor="#EF4444"
-                                                    stopOpacity={0.8}
-                                                />
-                                                <stop
-                                                    offset="100%"
-                                                    stopColor="#DC2626"
-                                                    stopOpacity={1}
-                                                />
-                                            </linearGradient>
-                                        </defs>
-                                        <Pie
-                                            data={courseData.completionData}
-                                            cx="50%"
-                                            cy="50%"
-                                            innerRadius={45}
-                                            outerRadius={85}
-                                            paddingAngle={3}
-                                            dataKey="count"
-                                            stroke="none"
-                                            nameKey="status">
-                                            <Cell fill="url(#completed)" />
-                                            <Cell fill="url(#progress)" />
-                                            <Cell fill="url(#notStarted)" />
-                                        </Pie>
-                                        <Tooltip
-                                            formatter={(value) => [
-                                                value,
-                                                'Courses'
-                                            ]}
-                                            contentStyle={{
-                                                backgroundColor:
-                                                    'rgba(255, 255, 255, 0.95)',
-                                                backdropFilter: 'blur(10px)',
-                                                border: 'none',
-                                                borderRadius: '12px',
-                                                boxShadow:
-                                                    '0 8px 32px rgba(0, 0, 0, 0.1)'
-                                            }}
-                                        />
-                                    </PieChart>
-                                </ResponsiveContainer>
+                    <ModernChart title="Completion Matrix" icon={CheckCircle}>
+                        <div
+                            style={{
+                                height: '400px',
+                                display: 'flex',
+                                flexDirection: 'column',
+                                alignItems: 'center',
+                                justifyContent: 'center'
+                            }}>
+                            <ResponsiveContainer width="100%" height="70%">
+                                <PieChart>
+                                    <defs>
+                                        <linearGradient
+                                            id="completed"
+                                            x1="0"
+                                            y1="0"
+                                            x2="0"
+                                            y2="1">
+                                            <stop
+                                                offset="0%"
+                                                stopColor="#10B981"
+                                                stopOpacity={0.9}
+                                            />
+                                            <stop
+                                                offset="100%"
+                                                stopColor="#059669"
+                                                stopOpacity={1}
+                                            />
+                                        </linearGradient>
+                                        <linearGradient
+                                            id="progress"
+                                            x1="0"
+                                            y1="0"
+                                            x2="0"
+                                            y2="1">
+                                            <stop
+                                                offset="0%"
+                                                stopColor="#F59E0B"
+                                                stopOpacity={0.9}
+                                            />
+                                            <stop
+                                                offset="100%"
+                                                stopColor="#D97706"
+                                                stopOpacity={1}
+                                            />
+                                        </linearGradient>
+                                        <linearGradient
+                                            id="notStarted"
+                                            x1="0"
+                                            y1="0"
+                                            x2="0"
+                                            y2="1">
+                                            <stop
+                                                offset="0%"
+                                                stopColor="#EF4444"
+                                                stopOpacity={0.9}
+                                            />
+                                            <stop
+                                                offset="100%"
+                                                stopColor="#DC2626"
+                                                stopOpacity={1}
+                                            />
+                                        </linearGradient>
+                                    </defs>
+                                    <Pie
+                                        data={courseData.completionData}
+                                        cx="50%"
+                                        cy="50%"
+                                        innerRadius={45}
+                                        outerRadius={85}
+                                        paddingAngle={3}
+                                        dataKey="count"
+                                        stroke="rgba(255,255,255,0.1)"
+                                        strokeWidth={2}
+                                        nameKey="status">
+                                        <Cell fill="url(#completed)" />
+                                        <Cell fill="url(#progress)" />
+                                        <Cell fill="url(#notStarted)" />
+                                    </Pie>
+                                    <Tooltip
+                                        formatter={(value) => [
+                                            value,
+                                            'Courses'
+                                        ]}
+                                        contentStyle={{
+                                            backgroundColor:
+                                                'rgba(0, 0, 0, 0.8)',
+                                            backdropFilter: 'blur(20px)',
+                                            border: '1px solid rgba(255, 255, 255, 0.2)',
+                                            borderRadius: '12px',
+                                            color: 'white'
+                                        }}
+                                    />
+                                </PieChart>
+                            </ResponsiveContainer>
 
-                                {/* Modern Legend */}
-                                <div className="space-y-2 w-full">
-                                    {courseData.completionData.map(
-                                        (item, index) => (
+                            {/* Modern Legend */}
+                            <div
+                                style={{
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    gap: '8px',
+                                    width: '100%'
+                                }}>
+                                {courseData.completionData.map(
+                                    (item, index) => (
+                                        <div
+                                            key={index}
+                                            style={{
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                justifyContent: 'space-between',
+                                                padding: '8px 12px',
+                                                borderRadius: '8px',
+                                                backgroundColor:
+                                                    'rgba(255, 255, 255, 0.05)',
+                                                backdropFilter: 'blur(10px)',
+                                                border: '1px solid rgba(255, 255, 255, 0.1)'
+                                            }}>
                                             <div
-                                                key={index}
-                                                className="flex items-center justify-between p-2 rounded-lg bg-white/50 backdrop-blur-sm">
-                                                <div className="flex items-center">
-                                                    <div
-                                                        className="w-3 h-3 rounded-full mr-3"
-                                                        style={{
-                                                            backgroundColor:
-                                                                item.color
-                                                        }}></div>
-                                                    <span className="text-sm font-medium text-gray-700">
-                                                        {item.status}
-                                                    </span>
-                                                </div>
-                                                <span className="text-sm font-bold text-gray-900">
-                                                    {item.percentage}%
+                                                style={{
+                                                    display: 'flex',
+                                                    alignItems: 'center'
+                                                }}>
+                                                <div
+                                                    style={{
+                                                        width: '12px',
+                                                        height: '12px',
+                                                        borderRadius: '50%',
+                                                        backgroundColor:
+                                                            item.color,
+                                                        marginRight: '12px'
+                                                    }}></div>
+                                                <span
+                                                    style={{
+                                                        fontSize: '14px',
+                                                        fontWeight: '500',
+                                                        color: 'rgba(255, 255, 255, 0.8)'
+                                                    }}>
+                                                    {item.emoji} {item.status}
                                                 </span>
                                             </div>
-                                        )
-                                    )}
-                                </div>
+                                            <span
+                                                style={{
+                                                    fontSize: '14px',
+                                                    fontWeight: '700',
+                                                    color: 'white'
+                                                }}>
+                                                {item.percentage}%
+                                            </span>
+                                        </div>
+                                    )
+                                )}
                             </div>
-                        </ModernChart>
-                    </div>
+                        </div>
+                    </ModernChart>
                 </div>
 
                 {/* Trend Analysis */}
-                <div className="mb-8">
-                    <ModernChart title="Learning Trends" icon={TrendingUp}>
-                        <div className="h-64">
+                <div style={{ marginBottom: '32px' }}>
+                    <ModernChart
+                        title="Neural Learning Trends"
+                        icon={TrendingUp}>
+                        <div style={{ height: '320px' }}>
                             <ResponsiveContainer width="100%" height="100%">
                                 <AreaChart
                                     data={courseData.trendData}
@@ -511,7 +797,7 @@ const CourseStatistics = () => {
                                             <stop
                                                 offset="5%"
                                                 stopColor="#10B981"
-                                                stopOpacity={0.3}
+                                                stopOpacity={0.4}
                                             />
                                             <stop
                                                 offset="95%"
@@ -528,7 +814,7 @@ const CourseStatistics = () => {
                                             <stop
                                                 offset="5%"
                                                 stopColor="#6366F1"
-                                                stopOpacity={0.3}
+                                                stopOpacity={0.4}
                                             />
                                             <stop
                                                 offset="95%"
@@ -539,19 +825,21 @@ const CourseStatistics = () => {
                                     </defs>
                                     <CartesianGrid
                                         strokeDasharray="3 3"
-                                        stroke="#f0f0f0"
+                                        stroke="rgba(255,255,255,0.1)"
                                     />
-                                    <XAxis dataKey="month" stroke="#666" />
-                                    <YAxis stroke="#666" />
+                                    <XAxis
+                                        dataKey="month"
+                                        stroke="rgba(255,255,255,0.7)"
+                                    />
+                                    <YAxis stroke="rgba(255,255,255,0.7)" />
                                     <Tooltip
                                         contentStyle={{
                                             backgroundColor:
-                                                'rgba(255, 255, 255, 0.95)',
-                                            backdropFilter: 'blur(10px)',
-                                            border: 'none',
+                                                'rgba(0, 0, 0, 0.8)',
+                                            backdropFilter: 'blur(20px)',
+                                            border: '1px solid rgba(255, 255, 255, 0.2)',
                                             borderRadius: '12px',
-                                            boxShadow:
-                                                '0 8px 32px rgba(0, 0, 0, 0.1)'
+                                            color: 'white'
                                         }}
                                     />
                                     <Area
@@ -577,7 +865,13 @@ const CourseStatistics = () => {
                 </div>
 
                 {/* Enhanced Insights Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div
+                    style={{
+                        display: 'grid',
+                        gridTemplateColumns:
+                            'repeat(auto-fit, minmax(300px, 1fr))',
+                        gap: '24px'
+                    }}>
                     {[
                         {
                             value: `${Math.round(
@@ -585,39 +879,92 @@ const CourseStatistics = () => {
                                     courseData.totalCourses) *
                                     100
                             )}%`,
-                            label: 'Success Rate',
-                            gradient: 'from-emerald-500 to-teal-600',
-                            icon: Star
+                            label: 'Neural Success Rate',
+                            color: '#10b981',
+                            icon: Star,
+                            emoji: '⭐'
                         },
                         {
                             value: courseData.categoriesData[0].name,
-                            label: 'Top Category',
-                            gradient: 'from-indigo-500 to-purple-600',
-                            icon: TrendingUp
+                            label: 'Dominant Category',
+                            color: '#6366f1',
+                            icon: TrendingUp,
+                            emoji: '🚀'
                         },
                         {
                             value:
                                 courseData.completionData[1].count +
                                 courseData.completionData[0].count,
-                            label: 'Active Users',
-                            gradient: 'from-pink-500 to-rose-600',
-                            icon: Users
+                            label: 'Active Neural Nodes',
+                            color: '#ec4899',
+                            icon: Users,
+                            emoji: '🧠'
                         }
                     ].map((insight, index) => (
-                        <div key={index} className="relative group">
-                            <div className="absolute inset-0 bg-white/20 backdrop-blur-xl rounded-2xl border border-white/30 shadow-xl"></div>
+                        <div key={index} style={{ position: 'relative' }}>
                             <div
-                                className={`absolute inset-0 bg-gradient-to-br ${insight.gradient} opacity-5 rounded-2xl`}></div>
+                                style={{
+                                    position: 'absolute',
+                                    inset: 0,
+                                    backgroundColor:
+                                        'rgba(255, 255, 255, 0.05)',
+                                    backdropFilter: 'blur(20px)',
+                                    borderRadius: '20px',
+                                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                                    boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3)'
+                                }}></div>
 
-                            <div className="relative p-6 text-center">
+                            <div
+                                style={{
+                                    position: 'absolute',
+                                    inset: 0,
+                                    background: `linear-gradient(135deg, ${insight.color}20, transparent)`,
+                                    borderRadius: '20px',
+                                    opacity: 0.3
+                                }}></div>
+
+                            <div
+                                style={{
+                                    position: 'relative',
+                                    padding: '24px',
+                                    textAlign: 'center'
+                                }}>
                                 <div
-                                    className={`inline-flex p-3 rounded-2xl bg-gradient-to-br ${insight.gradient} mb-4`}>
-                                    <insight.icon className="w-6 h-6 text-white" />
+                                    style={{
+                                        display: 'inline-flex',
+                                        padding: '16px',
+                                        borderRadius: '16px',
+                                        background: `linear-gradient(135deg, ${insight.color}, ${insight.color}dd)`,
+                                        marginBottom: '16px',
+                                        boxShadow: `0 8px 25px ${insight.color}40`
+                                    }}>
+                                    <insight.icon
+                                        style={{
+                                            width: '24px',
+                                            height: '24px',
+                                            color: 'white'
+                                        }}
+                                    />
                                 </div>
-                                <p className="text-3xl font-bold bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-transparent mb-2">
+                                <p
+                                    style={{
+                                        fontSize: '32px',
+                                        fontWeight: '900',
+                                        color: 'white',
+                                        marginBottom: '8px',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        gap: '8px'
+                                    }}>
+                                    <span>{insight.emoji}</span>
                                     {insight.value}
                                 </p>
-                                <p className="text-gray-600 font-medium">
+                                <p
+                                    style={{
+                                        color: 'rgba(255, 255, 255, 0.7)',
+                                        fontWeight: '500'
+                                    }}>
                                     {insight.label}
                                 </p>
                             </div>
@@ -625,6 +972,34 @@ const CourseStatistics = () => {
                     ))}
                 </div>
             </div>
+
+            <style jsx>{`
+                @keyframes float {
+                    0%,
+                    100% {
+                        transform: translateY(0px) rotate(0deg);
+                    }
+                    50% {
+                        transform: translateY(-20px) rotate(5deg);
+                    }
+                }
+
+                @keyframes pulse {
+                    0%,
+                    100% {
+                        opacity: 1;
+                    }
+                    50% {
+                        opacity: 0.5;
+                    }
+                }
+
+                @media (max-width: 768px) {
+                    .grid-responsive {
+                        grid-template-columns: 1fr !important;
+                    }
+                }
+            `}</style>
         </div>
     )
 }

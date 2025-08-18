@@ -1,6 +1,7 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Sidebar from '../dashboard/SideBar'
+import { Trash2, Edit, Search, ArrowLeft, BookOpen } from 'lucide-react'
 
 const CourseListPage = () => {
     const navigate = useNavigate()
@@ -47,9 +48,17 @@ const CourseListPage = () => {
     const [currentPage, setCurrentPage] = useState(1)
     const [selectedCourses, setSelectedCourses] = useState([])
     const [showDeleteDialog, setShowDeleteDialog] = useState(false)
+    const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
 
-    const coursesPerPage = 10
-    const categories = [...new Set(courses.map((course) => course.category))]
+    useEffect(() => {
+        const handleMouseMove = (e) =>
+            setMousePosition({ x: e.clientX, y: e.clientY })
+        window.addEventListener('mousemove', handleMouseMove)
+        return () => window.removeEventListener('mousemove', handleMouseMove)
+    }, [])
+
+    const coursesPerPage = 6
+    const categories = [...new Set(courses.map((c) => c.category))]
     const difficulties = ['Beginner', 'Intermediate', 'Advanced']
 
     const filteredAndSortedCourses = useMemo(() => {
@@ -63,12 +72,11 @@ const CourseListPage = () => {
                 !selectedDifficulty || course.difficulty === selectedDifficulty
             return matchesSearch && matchesCategory && matchesDifficulty
         })
-
-        filtered.sort((a, b) => {
-            const comparison = a.title.localeCompare(b.title)
-            return sortOrder === 'asc' ? comparison : -comparison
-        })
-
+        filtered.sort((a, b) =>
+            sortOrder === 'asc'
+                ? a.title.localeCompare(b.title)
+                : b.title.localeCompare(a.title)
+        )
         return filtered
     }, [courses, searchTerm, selectedCategory, selectedDifficulty, sortOrder])
 
@@ -81,159 +89,225 @@ const CourseListPage = () => {
         startIndex + coursesPerPage
     )
 
-    const handleSelectCourse = (courseId) => {
+    const handleSelectCourse = (id) => {
         setSelectedCourses((prev) =>
-            prev.includes(courseId)
-                ? prev.filter((id) => id !== courseId)
-                : [...prev, courseId]
+            prev.includes(id) ? prev.filter((c) => c !== id) : [...prev, id]
         )
-    }
-
-    const handleSelectAll = () => {
-        if (selectedCourses.length === paginatedCourses.length) {
-            setSelectedCourses([])
-        } else {
-            setSelectedCourses(paginatedCourses.map((course) => course.id))
-        }
     }
 
     const handleDeleteSelected = () => {
         setCourses((prev) =>
-            prev.filter((course) => !selectedCourses.includes(course.id))
+            prev.filter((c) => !selectedCourses.includes(c.id))
         )
         setSelectedCourses([])
         setShowDeleteDialog(false)
     }
 
-    const handleEditCourse = (courseId) => {
-        console.log('Navigating to edit page for courseId:', courseId)
-        navigate(`/courses/edit/${courseId}`)
-    }
-
-    const handleDeleteCourse = (courseId) => {
-        setCourses((prev) => prev.filter((course) => course.id !== courseId))
-    }
-
     const getDifficultyColor = (difficulty) => {
         switch (difficulty) {
             case 'Beginner':
-                return 'bg-green-100 text-green-800'
+                return '#10B981'
             case 'Intermediate':
-                return 'bg-yellow-100 text-yellow-800'
+                return '#F59E0B'
             case 'Advanced':
-                return 'bg-red-100 text-red-800'
+                return '#EF4444'
             default:
-                return 'bg-gray-100 text-gray-800'
+                return '#6B7280'
         }
     }
 
     return (
-        <div className="space-y-6">
-            <div className="flex justify-between items-center">
-                <h1 className="text-center text-3xl font-bold text-gray-900">
-                    Course Management
-                </h1>
-                {selectedCourses.length > 0 && (
-                    <button
-                        onClick={() => setShowDeleteDialog(true)}
-                        className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 flex items-center gap-2">
-                        🗑️ Delete Selected ({selectedCourses.length})
-                    </button>
-                )}
-            </div>
+        <div
+            style={{
+                padding: '0px',
+                minHeight: '100vh',
+                background:
+                    'linear-gradient(135deg, #0f0f23 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%)',
+                position: 'relative',
+                overflow: 'hidden',
+                fontFamily: 'system-ui, sans-serif',
+                color: 'white'
+            }}>
+            {/* Cursor follower */}
+            <div
+                style={{
+                    position: 'fixed',
+                    width: '24px',
+                    height: '24px',
+                    border: '2px solid #a855f7',
+                    borderRadius: '50%',
+                    pointerEvents: 'none',
+                    mixBlendMode: 'difference',
+                    transition: 'transform 0.15s ease',
+                    left: mousePosition.x - 12,
+                    top: mousePosition.y - 12,
+                    zIndex: 9999
+                }}></div>
 
-            {/* Search and Filters */}
-            <div className="bg-white p-6 rounded-lg shadow-sm border">
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                    <div className="relative">
-                        <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
-                            🔍
-                        </span>
-                        <input
-                            type="text"
-                            placeholder="Search courses..."
-                            value={searchTerm}
-                            onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                        />
-                    </div>
-
-                    <select
-                        value={selectedCategory}
-                        onChange={(e) => setSelectedCategory(e.target.value)}
-                        className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
-                        <option value="">All Categories</option>
-                        {categories.map((category) => (
-                            <option key={category} value={category}>
-                                {category}
-                            </option>
-                        ))}
-                    </select>
-
-                    <select
-                        value={selectedDifficulty}
-                        onChange={(e) => setSelectedDifficulty(e.target.value)}
-                        className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
-                        <option value="">All Difficulty Levels</option>
-                        {difficulties.map((difficulty) => (
-                            <option key={difficulty} value={difficulty}>
-                                {difficulty}
-                            </option>
-                        ))}
-                    </select>
-
-                    <select
-                        value={sortOrder}
-                        onChange={(e) => setSortOrder(e.target.value)}
-                        className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
-                        <option value="asc">Sort A-Z</option>
-                        <option value="desc">Sort Z-A</option>
-                    </select>
+            <div
+                style={{
+                    width: '100%',
+                    height: '100%',
+                    padding: '32px',
+                    boxSizing: 'border-box',
+                    margin: '0 auto'
+                }}>
+                {/* Header */}
+                <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+                    <h1
+                        style={{
+                            fontSize: '3.5rem',
+                            fontWeight: '900',
+                            background:
+                                'linear-gradient(135deg, #ffffff 0%, #e879f9 50%, #06b6d4 100%)',
+                            WebkitBackgroundClip: 'text',
+                            WebkitTextFillColor: 'transparent',
+                            marginBottom: '16px'
+                        }}>
+                        Course Management
+                    </h1>
+                    <p
+                        style={{
+                            color: 'rgba(255,255,255,0.7)',
+                            fontSize: '18px'
+                        }}>
+                        Manage your learning catalog with futuristic style 🚀
+                    </p>
                 </div>
-            </div>
 
-            {/* Course Grid */}
-            <div className="bg-white rounded-lg shadow-sm border">
-                <div className="p-4 border-b">
-                    <label className="flex items-center gap-3">
-                        <input
-                            type="checkbox"
-                            checked={
-                                selectedCourses.length ===
-                                    paginatedCourses.length &&
-                                paginatedCourses.length > 0
+                {/* Filters */}
+                <div
+                    style={{
+                        padding: '24px',
+                        borderRadius: '20px',
+                        backdropFilter: 'blur(20px)',
+                        background: 'rgba(255,255,255,0.05)',
+                        border: '1px solid rgba(255,255,255,0.1)',
+                        marginBottom: '40px'
+                    }}>
+                    <div
+                        style={{
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(4,1fr)',
+                            gap: '16px'
+                        }}>
+                        <div style={{ position: 'relative' }}>
+                            <Search
+                                style={{
+                                    position: 'absolute',
+                                    top: '12px',
+                                    left: '12px',
+                                    color: '#aaa'
+                                }}
+                            />
+                            <input
+                                type="text"
+                                placeholder="Search courses..."
+                                value={searchTerm}
+                                onChange={(e) => setSearchTerm(e.target.value)}
+                                style={{
+                                    width: '100%',
+                                    padding: '10px 12px 10px 36px',
+                                    borderRadius: '12px',
+                                    border: '1px solid rgba(255,255,255,0.2)',
+                                    background: 'rgba(255,255,255,0.05)',
+                                    color: 'white'
+                                }}
+                            />
+                        </div>
+                        <select
+                            value={selectedCategory}
+                            onChange={(e) =>
+                                setSelectedCategory(e.target.value)
                             }
-                            onChange={handleSelectAll}
-                            className="w-4 h-4 text-blue-600 rounded focus:ring-blue-500"
-                        />
-                        <span className="text-sm font-medium text-gray-700">
-                            Select All ({filteredAndSortedCourses.length}{' '}
-                            courses)
-                        </span>
-                    </label>
+                            style={{
+                                padding: '10px',
+                                borderRadius: '12px',
+                                background: 'rgba(255,255,255,0.05)',
+                                color: 'white',
+                                border: '1px solid rgba(255,255,255,0.2)'
+                            }}>
+                            <option value="">All Categories</option>
+                            {categories.map((c) => (
+                                <option
+                                    key={c}
+                                    value={c}
+                                    style={{ color: 'black' }}>
+                                    {c}
+                                </option>
+                            ))}
+                        </select>
+                        <select
+                            value={selectedDifficulty}
+                            onChange={(e) =>
+                                setSelectedDifficulty(e.target.value)
+                            }
+                            style={{
+                                padding: '10px',
+                                borderRadius: '12px',
+                                background: 'rgba(255,255,255,0.05)',
+                                color: 'white',
+                                border: '1px solid rgba(255,255,255,0.2)'
+                            }}>
+                            <option value="">All Levels</option>
+                            {difficulties.map((d) => (
+                                <option
+                                    key={d}
+                                    value={d}
+                                    style={{ color: 'black' }}>
+                                    {d}
+                                </option>
+                            ))}
+                        </select>
+                        <select
+                            value={sortOrder}
+                            onChange={(e) => setSortOrder(e.target.value)}
+                            style={{
+                                padding: '10px',
+                                borderRadius: '12px',
+                                background: 'rgba(255,255,255,0.05)',
+                                color: 'white',
+                                border: '1px solid rgba(255,255,255,0.2)'
+                            }}>
+                            <option value="asc">Sort A-Z</option>
+                            <option value="desc">Sort Z-A</option>
+                        </select>
+                    </div>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 p-6">
+                {/* Courses Grid */}
+                <div
+                    style={{
+                        display: 'grid',
+                        gridTemplateColumns:
+                            'repeat(auto-fit, minmax(320px,1fr))',
+                        gap: '24px'
+                    }}>
                     {paginatedCourses.map((course) => (
                         <div
                             key={course.id}
-                            className="border rounded-lg p-4 hover:shadow-md transition-shadow">
-                            <div className="flex items-start gap-4">
-                                <input
-                                    type="checkbox"
-                                    checked={selectedCourses.includes(
-                                        course.id
-                                    )}
-                                    onChange={() =>
-                                        handleSelectCourse(course.id)
-                                    }
-                                    className="mt-2 w-4 h-4 text-blue-600 rounded focus:ring-blue-500"
-                                />
-
+                            style={{
+                                position: 'relative',
+                                borderRadius: '20px',
+                                backdropFilter: 'blur(20px)',
+                                background: 'rgba(255,255,255,0.05)',
+                                border: '1px solid rgba(255,255,255,0.1)',
+                                padding: '20px',
+                                transition: 'all 0.3s ease',
+                                cursor: 'pointer'
+                            }}>
+                            <div style={{ display: 'flex', gap: '16px' }}>
                                 <img
                                     src={course.thumbnail}
                                     alt={course.title}
-                                    className="w-10 object-cover rounded-lg flex-shrink-0 cursor-pointer"
+                                    style={{
+                                        width: '60px',
+                                        height: '60px',
+                                        borderRadius: '12px',
+                                        objectFit: 'cover',
+                                        boxShadow:
+                                            '0 0 15px rgba(255,255,255,0.2)'
+                                    }}
                                     onClick={() =>
                                         navigate(
                                             `/courses/${course.title.replace(
@@ -243,57 +317,87 @@ const CourseListPage = () => {
                                         )
                                     }
                                 />
-
-                                <div className="flex-1">
-                                    <div className="flex justify-between items-start">
-                                        <div
-                                            className="cursor-pointer"
-                                            onClick={() =>
-                                                navigate(
-                                                    `/courses/${course.title.replace(
-                                                        /\s+/g,
-                                                        ''
-                                                    )}`
-                                                )
-                                            }>
-                                            <h3 className="font-semibold text-lg text-gray-900">
-                                                {course.title}
-                                            </h3>
-                                            <p className="text-gray-600 text-sm mt-1">
-                                                {course.description}
-                                            </p>
-                                            <div className="flex items-center gap-2 mt-2">
-                                                <span className="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">
-                                                    {course.category}
-                                                </span>
-                                                <span
-                                                    className={`px-2 py-1 text-xs rounded-full ${getDifficultyColor(
-                                                        course.difficulty
-                                                    )}`}>
-                                                    {course.difficulty}
-                                                </span>
-                                            </div>
-                                        </div>
-
-                                        <div className="flex gap-2 ml-4">
-                                            <button
-                                                onClick={() =>
-                                                    handleEditCourse(course.id)
-                                                }
-                                                className="p-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg">
-                                                Edit
-                                            </button>
-                                            <button
-                                                onClick={() =>
-                                                    handleDeleteCourse(
-                                                        course.id
-                                                    )
-                                                }
-                                                className="p-2 text-gray-600 hover:text-red-600 hover:bg-red-50 rounded-lg">
-                                                Delete
-                                            </button>
-                                        </div>
+                                <div style={{ flex: 1 }}>
+                                    <h3
+                                        style={{
+                                            fontSize: '20px',
+                                            fontWeight: '700'
+                                        }}>
+                                        {course.title}
+                                    </h3>
+                                    <p
+                                        style={{
+                                            fontSize: '14px',
+                                            color: 'rgba(255,255,255,0.7)'
+                                        }}>
+                                        {course.description}
+                                    </p>
+                                    <div
+                                        style={{
+                                            display: 'flex',
+                                            gap: '8px',
+                                            marginTop: '8px'
+                                        }}>
+                                        <span
+                                            style={{
+                                                fontSize: '12px',
+                                                background: '#3b82f6',
+                                                padding: '4px 8px',
+                                                borderRadius: '999px'
+                                            }}>
+                                            {course.category}
+                                        </span>
+                                        <span
+                                            style={{
+                                                fontSize: '12px',
+                                                background: getDifficultyColor(
+                                                    course.difficulty
+                                                ),
+                                                padding: '4px 8px',
+                                                borderRadius: '999px'
+                                            }}>
+                                            {course.difficulty}
+                                        </span>
                                     </div>
+                                </div>
+                                <div
+                                    style={{
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                        gap: '8px'
+                                    }}>
+                                    <button
+                                        onClick={() =>
+                                            navigate(
+                                                `/courses/edit/${course.id}`
+                                            )
+                                        }
+                                        style={{
+                                            padding: '8px',
+                                            borderRadius: '12px',
+                                            background: 'rgba(255,255,255,0.1)',
+                                            border: '1px solid rgba(255,255,255,0.2)',
+                                            color: '#06b6d4'
+                                        }}>
+                                        <Edit size={16} />
+                                    </button>
+                                    <button
+                                        onClick={() =>
+                                            setCourses((prev) =>
+                                                prev.filter(
+                                                    (c) => c.id !== course.id
+                                                )
+                                            )
+                                        }
+                                        style={{
+                                            padding: '8px',
+                                            borderRadius: '12px',
+                                            background: 'rgba(255,255,255,0.1)',
+                                            border: '1px solid rgba(255,255,255,0.2)',
+                                            color: '#ef4444'
+                                        }}>
+                                        <Trash2 size={16} />
+                                    </button>
                                 </div>
                             </div>
                         </div>
@@ -302,95 +406,77 @@ const CourseListPage = () => {
 
                 {/* Pagination */}
                 {totalPages > 1 && (
-                    <div className="flex justify-between items-center p-6 border-t">
-                        <span className="text-sm text-gray-700">
-                            Showing {startIndex + 1} to{' '}
-                            {Math.min(
-                                startIndex + coursesPerPage,
-                                filteredAndSortedCourses.length
-                            )}{' '}
-                            of {filteredAndSortedCourses.length} courses
-                        </span>
-                        <div className="flex items-center gap-2">
+                    <div
+                        style={{
+                            display: 'flex',
+                            justifyContent: 'center',
+                            gap: '8px',
+                            marginTop: '32px'
+                        }}>
+                        {[...Array(totalPages)].map((_, i) => (
                             <button
-                                onClick={() =>
-                                    setCurrentPage((prev) =>
-                                        Math.max(prev - 1, 1)
-                                    )
-                                }
-                                disabled={currentPage === 1}
-                                className="p-2 border rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
-                                ←
+                                key={i}
+                                onClick={() => setCurrentPage(i + 1)}
+                                style={{
+                                    padding: '8px 16px',
+                                    borderRadius: '12px',
+                                    border:
+                                        currentPage === i + 1
+                                            ? 'none'
+                                            : '1px solid rgba(255,255,255,0.2)',
+                                    background:
+                                        currentPage === i + 1
+                                            ? 'linear-gradient(135deg,#8b5cf6,#06b6d4)'
+                                            : 'rgba(255,255,255,0.05)',
+                                    color: 'white',
+                                    fontWeight: '600'
+                                }}>
+                                {i + 1}
                             </button>
-                            <div className="flex gap-1">
-                                {[...Array(totalPages)].map((_, index) => (
-                                    <button
-                                        key={index + 1}
-                                        onClick={() =>
-                                            setCurrentPage(index + 1)
-                                        }
-                                        className={`px-3 py-1 rounded-lg ${
-                                            currentPage === index + 1
-                                                ? 'bg-blue-600 text-white'
-                                                : 'border hover:bg-gray-50'
-                                        }`}>
-                                        {index + 1}
-                                    </button>
-                                ))}
-                            </div>
-                            <button
-                                onClick={() =>
-                                    setCurrentPage((prev) =>
-                                        Math.min(prev + 1, totalPages)
-                                    )
-                                }
-                                disabled={currentPage === totalPages}
-                                className="p-2 border rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
-                                →
-                            </button>
-                        </div>
+                        ))}
                     </div>
                 )}
-            </div>
 
-            {showDeleteDialog && (
-                <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-                    <div className="bg-white p-6 rounded-lg max-w-md w-full mx-4">
-                        <h3 className="text-lg font-semibold mb-4">
-                            Confirm Delete
-                        </h3>
-                        <p className="text-gray-600 mb-6">
-                            Are you sure you want to delete{' '}
-                            {selectedCourses.length} selected course(s)? This
-                            action cannot be undone.
-                        </p>
-                        <div className="flex justify-end gap-3">
-                            <button
-                                onClick={() => setShowDeleteDialog(false)}
-                                className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
-                                Cancel
-                            </button>
-                            <button
-                                onClick={handleDeleteSelected}
-                                className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
-                                Delete
-                            </button>
-                        </div>
-                    </div>
+                {/* Back Button */}
+                <div
+                    style={{
+                        display: 'flex',
+                        justifyContent: 'end',
+                        marginTop: '40px'
+                    }}>
+                    <button
+                        onClick={() => navigate(-1)}
+                        style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '8px',
+                            padding: '12px 20px',
+                            borderRadius: '999px',
+                            background:
+                                'linear-gradient(135deg,#06b6d4,#8b5cf6)',
+                            color: 'white',
+                            fontWeight: '600',
+                            boxShadow: '0 8px 25px rgba(139,92,246,0.3)'
+                        }}>
+                        <ArrowLeft size={16} /> Back
+                    </button>
                 </div>
-            )}
 
-            <div className="flex justify-end">
-                <button
-                    onClick={() => navigate(-1)}
-                    className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-colors">
-                    ← Back
-                </button>
-            </div>
-
-            <div>
+                {/* Sidebar */}
                 <Sidebar />
             </div>
+
+            <style jsx>{`
+                @keyframes float {
+                    0%,
+                    100% {
+                        transform: translateY(0px);
+                    }
+                    50% {
+                        transform: translateY(-20px);
+                    }
+                }
+            `}</style>
         </div>
     )
 }

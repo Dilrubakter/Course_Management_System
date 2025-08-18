@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Sidebar from '../dashboard/SideBar'
 
@@ -7,7 +7,7 @@ export default function AdvancedJavaScriptDetail() {
     const [completedLessons, setCompletedLessons] = useState(new Set())
     const [expandedSections, setExpandedSections] = useState({})
 
-    // Mock course data for Advanced JavaScript
+    // Mock data (unchanged)
     const course = {
         id: 2,
         title: 'Advanced JavaScript',
@@ -24,14 +24,12 @@ export default function AdvancedJavaScriptDetail() {
                     {
                         id: 1,
                         title: 'Understanding Closures',
-                        duration: '20 min',
-                        content: `<h2>Closures in JavaScript</h2><p>A closure is a function having access to the parent scope...</p>`
+                        duration: '20 min'
                     },
                     {
                         id: 2,
                         title: 'Scope Chain Explained',
-                        duration: '15 min',
-                        content: `<h2>Scope Chain</h2><p>Learn about lexical scoping and how the scope chain works...</p>`
+                        duration: '15 min'
                     }
                 ]
             },
@@ -39,18 +37,8 @@ export default function AdvancedJavaScriptDetail() {
                 id: 2,
                 title: 'Prototypes and Inheritance',
                 lessons: [
-                    {
-                        id: 3,
-                        title: 'Prototype Basics',
-                        duration: '25 min',
-                        content: `<h2>Prototypes</h2><p>JavaScript uses prototype-based inheritance...</p>`
-                    },
-                    {
-                        id: 4,
-                        title: 'Inheritance Patterns',
-                        duration: '30 min',
-                        content: `<h2>Inheritance</h2><p>Explore different inheritance patterns in JS including ES6 classes...</p>`
-                    }
+                    { id: 3, title: 'Prototype Basics', duration: '25 min' },
+                    { id: 4, title: 'Inheritance Patterns', duration: '30 min' }
                 ]
             },
             {
@@ -60,219 +48,191 @@ export default function AdvancedJavaScriptDetail() {
                     {
                         id: 5,
                         title: 'Callbacks and Promises',
-                        duration: '20 min',
-                        content: `<h2>Callbacks & Promises</h2><p>Handle asynchronous operations using callbacks and promises...</p>`
+                        duration: '20 min'
                     },
-                    {
-                        id: 6,
-                        title: 'Async/Await',
-                        duration: '25 min',
-                        content: `<h2>Async/Await</h2><p>Simplify async code with async/await syntax...</p>`
-                    }
+                    { id: 6, title: 'Async/Await', duration: '25 min' }
                 ]
             }
         ]
     }
 
-    // Toggle expanded section
-    const toggleSection = (sectionId) => {
-        setExpandedSections((prev) => ({
-            ...prev,
-            [sectionId]: !prev[sectionId]
-        }))
-    }
+    const toggleSection = (id) =>
+        setExpandedSections((prev) => ({ ...prev, [id]: !prev[id] }))
 
-    // Toggle lesson completion
-    const toggleLessonComplete = (lessonId) => {
+    const toggleLessonComplete = (id) => {
         setCompletedLessons((prev) => {
             const newSet = new Set(prev)
-            if (newSet.has(lessonId)) {
-                newSet.delete(lessonId)
-            } else {
-                newSet.add(lessonId)
-            }
+            newSet.has(id) ? newSet.delete(id) : newSet.add(id)
             return newSet
         })
     }
 
-    // Calculate progress
-    const totalLessons =
-        course.sections.reduce((sum, sec) => sum + sec.lessons.length, 0) || 0
+    const totalLessons = course.sections.reduce(
+        (sum, s) => sum + s.lessons.length,
+        0
+    )
     const completedCount = completedLessons.size
     const progressPercentage =
         totalLessons > 0 ? Math.round((completedCount / totalLessons) * 100) : 0
 
-    const getDifficultyColor = (difficulty) => {
-        switch (difficulty) {
-            case 'Beginner':
-                return 'bg-green-100 text-green-800'
-            case 'Intermediate':
-                return 'bg-yellow-100 text-yellow-800'
-            case 'Advanced':
-                return 'bg-red-100 text-red-800'
-            default:
-                return 'bg-gray-100 text-gray-800'
-        }
-    }
-
     return (
-        <div className="max-w-4xl mx-auto space-y-8 p-6">
-            {/* Header */}
-            <div className="bg-white rounded-lg shadow border overflow-hidden">
-                <div className="md:flex">
-                    <div className="md:w-1/3">
-                        <img
-                            src={course.thumbnail}
-                            alt={course.title}
-                            className="w-full md:h-full object-cover"
-                        />
+        <div
+            className="relative min-h-screen p-6 font-sans 
+                    bg-[linear-gradient(135deg,#0f0f23_0%,#1a1a2e_25%,#16213e_50%,#0f3460_75%,#533483_100%)]">
+            <div className="max-w-5xl mx-auto space-y-10">
+                {/* Header Card */}
+                <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl shadow-2xl overflow-hidden">
+                    <div className="md:flex">
+                        <div className="md:w-1/3">
+                            <img
+                                src={course.thumbnail}
+                                alt={course.title}
+                                className="w-full h-full object-cover"
+                            />
+                        </div>
+                        <div className="md:w-2/3 p-6">
+                            <h1 className="text-3xl font-bold mb-3 bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                                {course.title}
+                            </h1>
+                            <p className="text-gray-300 mb-4 leading-relaxed">
+                                {course.description}
+                            </p>
+                            <div className="flex items-center gap-3 mb-4">
+                                <span className="px-3 py-1 bg-indigo-500/30 text-indigo-200 text-sm rounded-full">
+                                    {course.category}
+                                </span>
+                                <span className="px-3 py-1 bg-red-500/30 text-red-200 text-sm rounded-full">
+                                    {course.difficulty}
+                                </span>
+                                <span className="text-sm text-gray-400">
+                                    {course.sections.length} sections •{' '}
+                                    {totalLessons} lessons
+                                </span>
+                            </div>
+                            <button
+                                onClick={() => navigate(-1)}
+                                className="px-5 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow hover:scale-105 transition">
+                                ← Back
+                            </button>
+                        </div>
                     </div>
-                    <div className="md:w-2/3 p-6">
-                        <h1 className="text-3xl font-bold mb-3">
-                            {course.title}
-                        </h1>
-                        <p className="text-gray-600 mb-4 leading-relaxed">
-                            {course.description}
-                        </p>
-                        <div className="flex items-center gap-3 mb-4">
-                            <span className="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full">
-                                {course.category}
+
+                    {/* Progress Bar */}
+                    <div className="p-6 border-t border-white/10">
+                        <div className="flex justify-between items-center mb-2">
+                            <span className="text-sm font-medium text-gray-300">
+                                Course Progress
                             </span>
-                            <span
-                                className={`px-3 py-1 text-sm rounded-full ${getDifficultyColor(
-                                    course.difficulty
-                                )}`}>
-                                {course.difficulty}
-                            </span>
-                            <span className="text-sm text-gray-500">
-                                {course.sections.length} sections •{' '}
-                                {totalLessons} lessons
+                            <span className="text-sm font-bold text-indigo-300">
+                                {progressPercentage}%
                             </span>
                         </div>
-                        <button
-                            onClick={() => navigate(-1)}
-                            className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
-                            ← Back
-                        </button>
+                        <div className="w-full bg-white/10 rounded-full h-2">
+                            <div
+                                className="bg-gradient-to-r from-indigo-500 to-pink-500 h-2 rounded-full transition-all duration-300"
+                                style={{
+                                    width: `${progressPercentage}%`
+                                }}></div>
+                        </div>
+                        <div className="mt-2 text-xs text-gray-400">
+                            {completedCount} of {totalLessons} lessons completed
+                        </div>
                     </div>
                 </div>
 
-                {/* Progress Bar */}
-                <div className="p-6 border-t bg-gray-50">
-                    <div className="flex justify-between items-center mb-2">
-                        <span className="text-sm font-medium text-gray-700">
-                            Course Progress
-                        </span>
-                        <span className="text-sm font-bold text-red-600">
-                            {progressPercentage}%
-                        </span>
-                    </div>
-                    <div className="w-full bg-gray-200 rounded-full h-2">
-                        <div
-                            className="bg-red-600 h-2 rounded-full transition-all duration-300"
-                            style={{ width: `${progressPercentage}%` }}></div>
-                    </div>
-                    <div className="mt-2 text-xs text-gray-500">
-                        {completedCount} of {totalLessons} lessons completed
-                    </div>
-                </div>
-            </div>
+                {/* Sections */}
+                <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl shadow-xl divide-y divide-white/10">
+                    {course.sections.map((section) => {
+                        const sectionLessons = section.lessons.length
+                        const sectionCompleted = section.lessons.filter((l) =>
+                            completedLessons.has(l.id)
+                        ).length
 
-            {/* Sections and lessons */}
-            <div className="bg-white rounded-lg shadow border divide-y">
-                {course.sections.map((section) => {
-                    const sectionLessons = section.lessons.length
-                    const sectionCompleted = section.lessons.filter((l) =>
-                        completedLessons.has(l.id)
-                    ).length
-
-                    return (
-                        <div
-                            key={section.id}
-                            className="border-b last:border-b-0">
-                            <button
-                                onClick={() => toggleSection(section.id)}
-                                className="w-full p-4 text-left hover:bg-gray-50 flex items-center justify-between">
-                                <div className="flex items-center gap-3">
-                                    <span className="text-lg">
-                                        {expandedSections[section.id]
-                                            ? '📂'
-                                            : '📁'}
-                                    </span>
-                                    <div>
-                                        <h3 className="font-semibold text-gray-900">
-                                            {section.title}
-                                        </h3>
-                                        <p className="text-sm text-gray-500">
-                                            {sectionLessons} lessons •{' '}
-                                            {sectionCompleted} completed
-                                        </p>
+                        return (
+                            <div key={section.id}>
+                                <button
+                                    onClick={() => toggleSection(section.id)}
+                                    className="w-full p-4 text-left flex items-center justify-between hover:bg-white/5 transition">
+                                    <div className="flex items-center gap-3">
+                                        <span className="text-lg">
+                                            {expandedSections[section.id]
+                                                ? '📂'
+                                                : '📁'}
+                                        </span>
+                                        <div>
+                                            <h3 className="font-semibold text-white">
+                                                {section.title}
+                                            </h3>
+                                            <p className="text-sm text-gray-400">
+                                                {sectionLessons} lessons •{' '}
+                                                {sectionCompleted} completed
+                                            </p>
+                                        </div>
                                     </div>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                    <div className="w-16 bg-gray-200 rounded-full h-1">
-                                        <div
-                                            className="bg-red-500 h-1 rounded-full"
-                                            style={{
-                                                width: `${
-                                                    sectionLessons > 0
-                                                        ? (sectionCompleted /
-                                                              sectionLessons) *
-                                                          100
-                                                        : 0
-                                                }%`
-                                            }}></div>
+                                    <div className="flex items-center gap-2">
+                                        <div className="w-16 bg-white/10 rounded-full h-1">
+                                            <div
+                                                className="bg-gradient-to-r from-indigo-400 to-pink-400 h-1 rounded-full"
+                                                style={{
+                                                    width: `${
+                                                        sectionLessons > 0
+                                                            ? (sectionCompleted /
+                                                                  sectionLessons) *
+                                                              100
+                                                            : 0
+                                                    }%`
+                                                }}></div>
+                                        </div>
+                                        <span className="text-lg text-gray-400">
+                                            {expandedSections[section.id]
+                                                ? '▼'
+                                                : '▶'}
+                                        </span>
                                     </div>
-                                    <span className="text-lg text-gray-400">
-                                        {expandedSections[section.id]
-                                            ? '▼'
-                                            : '▶'}
-                                    </span>
-                                </div>
-                            </button>
+                                </button>
 
-                            {expandedSections[section.id] && (
-                                <div className="bg-gray-50">
-                                    {section.lessons.map((lesson) => (
-                                        <div
-                                            key={lesson.id}
-                                            className="flex items-center gap-3 p-4 border-t border-gray-200">
-                                            <input
-                                                type="checkbox"
-                                                checked={completedLessons.has(
-                                                    lesson.id
-                                                )}
-                                                onChange={() =>
-                                                    toggleLessonComplete(
+                                {expandedSections[section.id] && (
+                                    <div className="bg-white/5">
+                                        {section.lessons.map((lesson) => (
+                                            <div
+                                                key={lesson.id}
+                                                className="flex items-center gap-3 p-4 border-t border-white/10">
+                                                <input
+                                                    type="checkbox"
+                                                    checked={completedLessons.has(
                                                         lesson.id
-                                                    )
-                                                }
-                                                className="w-5 h-5 text-red-600 rounded focus:ring-red-500"
-                                            />
-                                            <div className="flex-1">
-                                                <h4
-                                                    className={`font-medium ${
-                                                        completedLessons.has(
+                                                    )}
+                                                    onChange={() =>
+                                                        toggleLessonComplete(
                                                             lesson.id
                                                         )
-                                                            ? 'text-red-700 line-through'
-                                                            : 'text-gray-900'
-                                                    }`}>
-                                                    {lesson.title}
-                                                </h4>
-                                                <p className="text-sm text-gray-500">
-                                                    {lesson.duration}
-                                                </p>
+                                                    }
+                                                    className="w-5 h-5 text-indigo-500 focus:ring-pink-500 rounded"
+                                                />
+                                                <div className="flex-1">
+                                                    <h4
+                                                        className={`font-medium ${
+                                                            completedLessons.has(
+                                                                lesson.id
+                                                            )
+                                                                ? 'text-gray-400 line-through'
+                                                                : 'text-white'
+                                                        }`}>
+                                                        {lesson.title}
+                                                    </h4>
+                                                    <p className="text-sm text-gray-400">
+                                                        {lesson.duration}
+                                                    </p>
+                                                </div>
                                             </div>
-                                        </div>
-                                    ))}
-                                </div>
-                            )}
-                        </div>
-                    )
-                })}
-            </div>
-            <div>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        )
+                    })}
+                </div>
+
                 <Sidebar />
             </div>
         </div>

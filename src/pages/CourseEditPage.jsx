@@ -13,13 +13,15 @@ class ErrorBoundary extends React.Component {
         if (this.state.hasError) {
             return (
                 <div className="max-w-4xl mx-auto p-6 text-center">
-                    <h1 className="text-2xl font-bold text-red-600">Error</h1>
-                    <p className="text-gray-600 mt-2">
+                    <h1 className="text-3xl font-bold text-red-500">
+                        ⚠️ Error
+                    </h1>
+                    <p className="text-gray-400 mt-2">
                         {this.state.error?.message}
                     </p>
                     <button
                         onClick={() => window.location.reload()}
-                        className="mt-4 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                        className="mt-4 px-6 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg hover:scale-105 transition-transform">
                         Reload
                     </button>
                 </div>
@@ -109,18 +111,25 @@ export default function CourseEditPage() {
 
     const handleCancel = () => navigate(-1)
 
-    if (!course) return <div className="text-center p-6">Loading...</div>
+    if (!course)
+        return <div className="text-center p-6 text-white">Loading...</div>
 
     return (
         <ErrorBoundary>
-            <div className=" p-2 min-h-screen bg-white">
-                <div className="bg-gradient-to-r  from-gray-300 from-blue-10 rounded-xl shadow-lg p-6">
-                    <h1 className=" text-center text-3xl font-bold text-gray-700 mb-6">
+            <div className="relative min-h-screen flex items-center justify-center p-6 overflow-hidden font-sans">
+                {/* Gradient background */}
+                <div className="absolute inset-0 bg-[linear-gradient(135deg,#0f0f23_0%,#1a1a2e_25%,#16213e_50%,#0f3460_75%,#533483_100%)]"></div>
+
+                {/* Glass Form */}
+                <div className="relative w-full max-w-3xl p-8 rounded-3xl bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl z-10">
+                    <h1 className="text-center text-4xl font-extrabold mb-8 bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
                         Edit Course
                     </h1>
+
                     <form onSubmit={handleSave} className="space-y-6">
+                        {/* Title */}
                         <div>
-                            <label className="block text-sm font-medium text-gray-700">
+                            <label className="block text-sm font-medium text-gray-300">
                                 Title
                             </label>
                             <input
@@ -128,30 +137,32 @@ export default function CourseEditPage() {
                                 name="title"
                                 value={formData.title}
                                 onChange={handleChange}
-                                className="mt-1 w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                className="mt-1 w-full p-3 rounded-xl"
                             />
                             {errors.title && (
-                                <p className="mt-1 text-sm text-red-600">
+                                <p className="mt-1 text-sm text-red-400">
                                     {errors.title}
                                 </p>
                             )}
                         </div>
 
+                        {/* Description */}
                         <div>
-                            <label className="block text-sm font-medium text-gray-700">
+                            <label className="block text-sm font-medium text-gray-300">
                                 Description
                             </label>
                             <textarea
                                 name="description"
                                 value={formData.description}
                                 onChange={handleChange}
-                                className="mt-1 w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                                 rows="3"
+                                className="mt-1 w-full p-3 rounded-xl"
                             />
                         </div>
 
+                        {/* Category */}
                         <div>
-                            <label className="block text-sm font-medium text-gray-700">
+                            <label className="block text-sm font-medium text-gray-300">
                                 Category
                             </label>
                             <input
@@ -159,19 +170,20 @@ export default function CourseEditPage() {
                                 name="category"
                                 value={formData.category}
                                 onChange={handleChange}
-                                className="mt-1 w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                className="mt-1 w-full p-3 rounded-xl"
                             />
                         </div>
 
+                        {/* Difficulty */}
                         <div>
-                            <label className="block text-sm font-medium text-gray-700">
+                            <label className="block text-sm font-medium text-gray-300">
                                 Difficulty
                             </label>
                             <select
                                 name="difficulty"
                                 value={formData.difficulty}
                                 onChange={handleChange}
-                                className="mt-1 w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                className="mt-1 w-full p-3 rounded-xl">
                                 <option value="">Select</option>
                                 <option value="Beginner">Beginner</option>
                                 <option value="Intermediate">
@@ -181,8 +193,9 @@ export default function CourseEditPage() {
                             </select>
                         </div>
 
+                        {/* Thumbnail */}
                         <div>
-                            <label className="block text-sm font-medium text-gray-700">
+                            <label className="block text-sm font-medium text-gray-300">
                                 Thumbnail URL
                             </label>
                             <input
@@ -190,27 +203,30 @@ export default function CourseEditPage() {
                                 name="thumbnail"
                                 value={formData.thumbnail}
                                 onChange={handleChange}
-                                className="mt-1 w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                className="mt-1 w-full p-3 rounded-xl"
                             />
                         </div>
 
-                        <div className="flex justify-end gap-4">
+                        {/* Actions */}
+                        <div className="flex justify-end gap-4 pt-4">
                             <button
                                 type="button"
                                 onClick={handleCancel}
-                                className="px-4 py-2 text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-100">
+                                className="px-5 py-2 rounded-xl border border-white/20 text-gray-300 hover:bg-white/10 transition">
                                 Cancel
                             </button>
                             <button
                                 type="submit"
-                                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                                className="px-5 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg hover:scale-105 transition-transform">
                                 Save
                             </button>
                         </div>
                     </form>
-                </div>
-                <div className="mt-6">
-                    <Sidebar />
+
+                    <div className="mt-8">
+                        <Sidebar />
+                    </div>
+                    
                 </div>
             </div>
         </ErrorBoundary>

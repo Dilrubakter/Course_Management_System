@@ -3,11 +3,10 @@ import { useParams, useNavigate } from 'react-router-dom'
 import ReactQuill from 'react-quill'
 import 'react-quill/dist/quill.snow.css'
 import { v4 as uuidv4 } from 'uuid'
-import Dashboard from './DashBoard'
 import Sidebar from '../dashboard/SideBar'
 
 function CourseCreation() {
-    const { id } = useParams() // Get course ID from URL for editing
+    const { id } = useParams()
     const navigate = useNavigate()
     const [course, setCourse] = useState({
         id: id || uuidv4(),
@@ -19,33 +18,24 @@ function CourseCreation() {
         sections: []
     })
 
-    
-
-    // Load course data for editing
     useEffect(() => {
         if (id) {
             const savedCourses = JSON.parse(
                 localStorage.getItem('courses') || '[]'
             )
             const courseToEdit = savedCourses.find((c) => c.id === id)
-            if (courseToEdit) {
-                setCourse(courseToEdit)
-            }
+            if (courseToEdit) setCourse(courseToEdit)
         }
     }, [id])
 
-    // Handle basic info changes
     const handleBasicInfoChange = (e) => {
         const { name, value } = e.target
         setCourse((prev) => ({ ...prev, [name]: value }))
     }
 
-    // Handle description change (Quill)
-    const handleDescriptionChange = (value) => {
+    const handleDescriptionChange = (value) =>
         setCourse((prev) => ({ ...prev, description: value }))
-    }
 
-    // Add a new section
     const addSection = () => {
         setCourse((prev) => ({
             ...prev,
@@ -56,7 +46,6 @@ function CourseCreation() {
         }))
     }
 
-    // Update section
     const updateSection = (sectionId, field, value) => {
         setCourse((prev) => ({
             ...prev,
@@ -68,17 +57,13 @@ function CourseCreation() {
         }))
     }
 
-    // Delete section
     const deleteSection = (sectionId) => {
         setCourse((prev) => ({
             ...prev,
-            sections: prev.sections.filter(
-                (section) => section.id !== sectionId
-            )
+            sections: prev.sections.filter((s) => s.id !== sectionId)
         }))
     }
 
-    // Add a lesson to a section
     const addLesson = (sectionId) => {
         setCourse((prev) => ({
             ...prev,
@@ -96,7 +81,6 @@ function CourseCreation() {
         }))
     }
 
-    // Update lesson
     const updateLesson = (sectionId, lessonId, field, value) => {
         setCourse((prev) => ({
             ...prev,
@@ -115,7 +99,6 @@ function CourseCreation() {
         }))
     }
 
-    // Delete lesson
     const deleteLesson = (sectionId, lessonId) => {
         setCourse((prev) => ({
             ...prev,
@@ -124,7 +107,7 @@ function CourseCreation() {
                     ? {
                           ...section,
                           lessons: section.lessons.filter(
-                              (lesson) => lesson.id !== lessonId
+                              (l) => l.id !== lessonId
                           )
                       }
                     : section
@@ -132,7 +115,6 @@ function CourseCreation() {
         }))
     }
 
-    // Form submission
     const handleSubmit = (e) => {
         e.preventDefault()
         if (course.title.length < 10 || course.title.length > 60) {
@@ -148,225 +130,266 @@ function CourseCreation() {
     }
 
     return (
-        <div className="container mx-auto p-4">
-            <h1 className="text-2xl font-bold mb-4">
-                {id ? 'Edit Course' : 'Create a New Course'}
-            </h1>
-            <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="border p-4 rounded">
-                    <h2 className="text-xl font-semibold mb-2">
-                        Basic Information
-                    </h2>
-                    <div className="mb-4">
-                        <label className="block text-sm font-medium">
-                            Title
-                        </label>
-                        <input
-                            type="text"
-                            name="title"
-                            value={course.title}
-                            onChange={handleBasicInfoChange}
-                            className="w-full p-2 border rounded"
-                            required
-                            minLength={10}
-                            maxLength={60}
-                        />
-                        <p className="text-sm text-gray-500">
-                            {course.title.length}/60 characters
-                        </p>
+        <div
+            className="relative min-h-screen p-6 font-sans overflow-y-auto 
+                    bg-[linear-gradient(135deg,#0f0f23_0%,#1a1a2e_25%,#16213e_50%,#0f3460_75%,#533483_100%)]">
+            <div className="relative max-w-5xl mx-auto p-8 rounded-3xl bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl">
+                <h1
+                    className="text-center text-4xl font-extrabold mb-8 
+                       bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                    {id ? 'Edit Course' : 'Create a New Course'}
+                </h1>
+
+                <form onSubmit={handleSubmit} className="space-y-8">
+                    {/* Basic Info */}
+                    <div className="p-6 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 shadow">
+                        <h2 className="text-2xl font-semibold text-white mb-6">
+                            Basic Information
+                        </h2>
+
+                        {/* Title */}
+                        <div className="mb-6">
+                            <label className="block text-sm font-medium text-gray-300">
+                                Title
+                            </label>
+                            <input
+                                type="text"
+                                name="title"
+                                value={course.title}
+                                onChange={handleBasicInfoChange}
+                                className="mt-1 w-full p-3 rounded-xl"
+                                required
+                                minLength={10}
+                                maxLength={60}
+                            />
+                            <p className="text-sm text-gray-400">
+                                {course.title.length}/60 characters
+                            </p>
+                        </div>
+
+                        {/* Description */}
+                        <div className="mb-6">
+                            <label className="block text-sm font-medium text-gray-300">
+                                Description
+                            </label>
+                            <ReactQuill
+                                value={course.description}
+                                onChange={handleDescriptionChange}
+                                className="bg-gray-900/60 text-white rounded-xl"
+                            />
+                        </div>
+
+                        {/* Thumbnail */}
+                        <div className="mb-6">
+                            <label className="block text-sm font-medium text-gray-300">
+                                Thumbnail URL
+                            </label>
+                            <input
+                                type="url"
+                                name="thumbnail"
+                                value={course.thumbnail}
+                                onChange={handleBasicInfoChange}
+                                className="mt-1 w-full p-3 rounded-xl"
+                            />
+                        </div>
+
+                        {/* Category */}
+                        <div className="mb-6">
+                            <label className="block text-sm font-medium text-gray-300">
+                                Category
+                            </label>
+                            <select
+                                name="category"
+                                value={course.category}
+                                onChange={handleBasicInfoChange}
+                                className="mt-1 w-full p-3 rounded-xl"
+                                required>
+                                <option value="">Select a category</option>
+                                <option value="Programming">Programming</option>
+                                <option value="Design">Design</option>
+                                <option value="Business">Business</option>
+                            </select>
+                        </div>
+
+                        {/* Difficulty */}
+                        <div className="mb-6">
+                            <label className="block text-sm font-medium text-gray-300">
+                                Difficulty
+                            </label>
+                            <select
+                                name="difficulty"
+                                value={course.difficulty}
+                                onChange={handleBasicInfoChange}
+                                className="mt-1 w-full p-3 rounded-xl"
+                                required>
+                                <option value="">Select difficulty</option>
+                                <option value="Beginner">Beginner</option>
+                                <option value="Intermediate">
+                                    Intermediate
+                                </option>
+                                <option value="Advanced">Advanced</option>
+                            </select>
+                        </div>
                     </div>
-                    <div className="mb-4">
-                        <label className="block text-sm font-medium">
-                            Description
-                        </label>
-                        <ReactQuill
-                            value={course.description}
-                            onChange={handleDescriptionChange}
-                            className="bg-white"
-                        />
-                    </div>
-                    <div className="mb-4">
-                        <label className="block text-sm font-medium">
-                            Thumbnail URL
-                        </label>
-                        <input
-                            type="url"
-                            name="thumbnail"
-                            value={course.thumbnail}
-                            onChange={handleBasicInfoChange}
-                            className="w-full p-2 border rounded"
-                        />
-                    </div>
-                    <div className="mb-4">
-                        <label className="block text-sm font-medium">
-                            Category
-                        </label>
-                        <select
-                            name="category"
-                            value={course.category}
-                            onChange={handleBasicInfoChange}
-                            className="w-full p-2 border rounded"
-                            required>
-                            <option value="">Select a category</option>
-                            <option value="Programming">Programming</option>
-                            <option value="Design">Design</option>
-                            <option value="Business">Business</option>
-                        </select>
-                    </div>
-                    <div className="mb-4">
-                        <label className="block text-sm font-medium">
-                            Difficulty
-                        </label>
-                        <select
-                            name="difficulty"
-                            value={course.difficulty}
-                            onChange={handleBasicInfoChange}
-                            className="w-full p-2 border rounded"
-                            required>
-                            <option value="">Select difficulty</option>
-                            <option value="Beginner">Beginner</option>
-                            <option value="Intermediate">Intermediate</option>
-                            <option value="Advanced">Advanced</option>
-                        </select>
-                    </div>
-                </div>
-                <div className="border p-4 rounded">
-                    <h2 className="text-xl font-semibold mb-2">
-                        Course Content
-                    </h2>
-                    <button
-                        type="button"
-                        onClick={addSection}
-                        className="bg-blue-500 text-white px-4 py-2 rounded mb-4">
-                        Add Section
-                    </button>
-                    {course.sections.map((section) => (
-                        <div
-                            key={section.id}
-                            className="border p-4 mb-4 rounded">
-                            <div className="flex justify-between items-center">
-                                <h3 className="text-lg font-medium">Section</h3>
+
+                    {/* Sections */}
+                    <div className="p-6 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 shadow">
+                        <h2 className="text-2xl font-semibold text-white mb-6">
+                            Course Content
+                        </h2>
+                        <button
+                            type="button"
+                            onClick={addSection}
+                            className="mb-6 px-5 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow hover:scale-105 transition">
+                            + Add Section
+                        </button>
+
+                        {course.sections.map((section) => (
+                            <div
+                                key={section.id}
+                                className="p-6 mb-6 rounded-2xl bg-white/5 border border-white/10">
+                                <div className="flex justify-between items-center mb-4">
+                                    <h3 className="text-lg font-semibold text-white">
+                                        Section
+                                    </h3>
+                                    <button
+                                        type="button"
+                                        onClick={() =>
+                                            deleteSection(section.id)
+                                        }
+                                        className="text-red-400 hover:text-red-500">
+                                        Delete Section
+                                    </button>
+                                </div>
+
+                                {/* Section Title */}
+                                <div className="mb-4">
+                                    <label className="block text-sm font-medium text-gray-300">
+                                        Section Title
+                                    </label>
+                                    <input
+                                        type="text"
+                                        value={section.title}
+                                        onChange={(e) =>
+                                            updateSection(
+                                                section.id,
+                                                'title',
+                                                e.target.value
+                                            )
+                                        }
+                                        className="mt-1 w-full p-3 rounded-xl"
+                                    />
+                                </div>
+
+                                {/* Section Description */}
+                                <div className="mb-4">
+                                    <label className="block text-sm font-medium text-gray-300">
+                                        Section Description
+                                    </label>
+                                    <ReactQuill
+                                        value={section.description}
+                                        onChange={(value) =>
+                                            updateSection(
+                                                section.id,
+                                                'description',
+                                                value
+                                            )
+                                        }
+                                        className="bg-gray-900/60 text-white rounded-xl"
+                                    />
+                                </div>
+
+                                {/* Add Lesson */}
                                 <button
                                     type="button"
-                                    onClick={() => deleteSection(section.id)}
-                                    className="text-red-500">
-                                    Delete Section
+                                    onClick={() => addLesson(section.id)}
+                                    className="mb-4 px-4 py-2 rounded-xl bg-gradient-to-r from-green-500 to-emerald-600 text-white shadow hover:scale-105 transition">
+                                    + Add Lesson
                                 </button>
-                            </div>
-                            <div className="mb-4">
-                                <label className="block text-sm font-medium">
-                                    Section Title
-                                </label>
-                                <input
-                                    type="text"
-                                    value={section.title}
-                                    onChange={(e) =>
-                                        updateSection(
-                                            section.id,
-                                            'title',
-                                            e.target.value
-                                        )
-                                    }
-                                    className="w-full p-2 border rounded"
-                                />
-                            </div>
-                            <div className="mb-4">
-                                <label className="block text-sm font-medium">
-                                    Section Description
-                                </label>
-                                <ReactQuill
-                                    value={section.description}
-                                    onChange={(value) =>
-                                        updateSection(
-                                            section.id,
-                                            'description',
-                                            value
-                                        )
-                                    }
-                                    className="bg-white"
-                                />
-                            </div>
-                            <button
-                                type="button"
-                                onClick={() => addLesson(section.id)}
-                                className="bg-green-500 text-white px-4 py-2 rounded mb-4">
-                                Add Lesson
-                            </button>
-                            {section.lessons.map((lesson) => (
-                                <div
-                                    key={lesson.id}
-                                    className="border p-4 mb-2 rounded ml-4">
-                                    <div className="flex justify-between items-center">
-                                        <h4 className="text-md font-medium">
-                                            Lesson
-                                        </h4>
-                                        <button
-                                            type="button"
-                                            onClick={() =>
-                                                deleteLesson(
-                                                    section.id,
-                                                    lesson.id
-                                                )
-                                            }
-                                            className="text-red-500">
-                                            Delete Lesson
-                                        </button>
+
+                                {section.lessons.map((lesson) => (
+                                    <div
+                                        key={lesson.id}
+                                        className="ml-4 p-4 mb-4 rounded-xl bg-white/5 border border-white/10">
+                                        <div className="flex justify-between items-center mb-4">
+                                            <h4 className="text-md font-semibold text-white">
+                                                Lesson
+                                            </h4>
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    deleteLesson(
+                                                        section.id,
+                                                        lesson.id
+                                                    )
+                                                }
+                                                className="text-red-400 hover:text-red-500">
+                                                Delete Lesson
+                                            </button>
+                                        </div>
+
+                                        {/* Lesson Title */}
+                                        <div className="mb-4">
+                                            <label className="block text-sm font-medium text-gray-300">
+                                                Lesson Title
+                                            </label>
+                                            <input
+                                                type="text"
+                                                value={lesson.title}
+                                                onChange={(e) =>
+                                                    updateLesson(
+                                                        section.id,
+                                                        lesson.id,
+                                                        'title',
+                                                        e.target.value
+                                                    )
+                                                }
+                                                className="mt-1 w-full p-3 rounded-xl"
+                                            />
+                                        </div>
+
+                                        {/* Lesson Content */}
+                                        <div className="mb-4">
+                                            <label className="block text-sm font-medium text-gray-300">
+                                                Lesson Content
+                                            </label>
+                                            <ReactQuill
+                                                value={lesson.content}
+                                                onChange={(value) =>
+                                                    updateLesson(
+                                                        section.id,
+                                                        lesson.id,
+                                                        'content',
+                                                        value
+                                                    )
+                                                }
+                                                className="bg-gray-900/60 text-white rounded-xl"
+                                            />
+                                        </div>
                                     </div>
-                                    <div className="mb-4">
-                                        <label className="block text-sm font-medium">
-                                            Lesson Title
-                                        </label>
-                                        <input
-                                            type="text"
-                                            value={lesson.title}
-                                            onChange={(e) =>
-                                                updateLesson(
-                                                    section.id,
-                                                    lesson.id,
-                                                    'title',
-                                                    e.target.value
-                                                )
-                                            }
-                                            className="w-full p-2 border rounded"
-                                        />
-                                    </div>
-                                    <div className="mb-4">
-                                        <label className="block text-sm font-medium">
-                                            Lesson Content
-                                        </label>
-                                        <ReactQuill
-                                            value={lesson.content}
-                                            onChange={(value) =>
-                                                updateLesson(
-                                                    section.id,
-                                                    lesson.id,
-                                                    'content',
-                                                    value
-                                                )
-                                            }
-                                            className="bg-white"
-                                        />
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    ))}
+                                ))}
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* Actions */}
+                    <div className="flex justify-between">
+                        <button
+                            type="submit"
+                            className="px-6 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg hover:scale-105 transition">
+                            {id ? 'Update Course' : 'Save Course'}
+                        </button>
+                        <button
+                            onClick={() => navigate(-1)}
+                            className="px-6 py-2 rounded-xl border border-white/20 text-gray-200 hover:bg-white/10 transition">
+                            ← Back
+                        </button>
+                    </div>
+                </form>
+
+                <div className="mt-8">
+                    <Sidebar />
                 </div>
-                <button
-                    type="submit"
-                    className="bg-blue-500 text-white px-4 py-2 rounded">
-                    {id ? 'Update Course' : 'Save Course'}
-                </button>
-                <div className="flex justify-end">
-                    <button
-                        onClick={() => navigate(-1)}
-                        className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-colors">
-                        ← Back
-                    </button>
-                </div>
-            </form>
-            <div>
-                <Sidebar></Sidebar>
             </div>
         </div>
     )
