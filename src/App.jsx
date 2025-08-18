@@ -13,8 +13,7 @@ import AdvancedJavaScriptDetail from './pages/AdvancedJavaScriptDetail'
 import DigitalMarketingBasicsDetail from './pages/DigitalMarketingBasicsDetail'
 import PythonDataScienceDetail from './pages/PythonDataScience'
 import CourseEditPage from './pages/CourseEditPage'
-
-
+import RegisterPage from './pages/RegisterPage'
 function App() {
     return (
         <BrowserRouter>
@@ -26,6 +25,7 @@ function App() {
                     <Route path="/comment" element={<CommentPage />} />
                     <Route path="/dashboard" element={<Dashboard />} />
                     <Route path="/calander" element={<CalendarPage />} />
+                    <Route path="/register" element={<RegisterPage />} />
                     <Route
                         path="/courses/AdvancedJavaScript"
                         element={<AdvancedJavaScriptDetail />}
@@ -42,7 +42,10 @@ function App() {
                         path="/courses/ReactFundamentals"
                         element={<CourseDetailPage />}
                     />
-                    <Route path="/courses/edit/:courseId" element= {<CourseEditPage />} />
+                    <Route
+                        path="/courses/edit/:courseId"
+                        element={<CourseEditPage />}
+                    />
                     <Route path="/create-course" element={<CourseCreation />} />
                     <Route path="/courses" element={<CourseList />} />
                 </Routes>
