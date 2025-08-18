@@ -1,61 +1,70 @@
-import React from 'react'
 import { Link } from 'react-router-dom'
 import {
-    Grid3X3,
-    FileText,
+    LogOutIcon,
+    List,
     Calendar,
     MessageSquare,
-    Settings,
-    BookOpen,
     PlusIcon
 } from 'lucide-react'
 
 const Sidebar = () => {
     return (
-        <div className="fixed left-0 top-0 h-full w-16 bg-gray-800 flex flex-col items-center py-6 gap-6 z-50">
+        <div className="fixed left-2 top-12 text-white flex flex-col justify-between shadow-2xl">
             {/* Logo */}
             <Link to="/dashboard">
-                <div className="w-10 h-10 bg-yellow-500 rounded-lg flex items-center justify-center overflow-hidden">
-                    <button title="Dashboard">
-
+                <div
+                    className="h-12 w-12 rounded-xl grid place-items-center shadow-md transition-transform hover:scale-110"
+                    style={{
+                        background:
+                            'conic-gradient(from 180deg at 50% 50%, #06b6d4, #8b5cf6, #f472b6, #06b6d4)'
+                    }}>
                     <img
-                        src="/src/images/icon.png" // or "https://example.com/logo.png"
+                        src="/src/images/icon.png"
                         alt="Logo"
-                        className="w-full h-full object-contain"
+                        className="w-7 h-7 object-contain drop-shadow"
                     />
-                    </button>
                 </div>
             </Link>
 
             {/* Navigation Icons */}
-            <div className="flex flex-col gap-10 mt-4">
-                <Link to="/courses">
-                    <button
-                        title="Course List"
-                        className="p-3 text-gray-400 hover:text-white hover:bg-gray-700 rounded-lg transition-colors">
-                        <Grid3X3 className="w-5 h-5" />
-                    </button>
-                </Link>
-                
+            <div className="flex flex-col gap-8 mt-6">
                 <Link to="/create-course">
                     <button
                         title="Create Course"
-                        className="p-3 text-gray-400 hover:text-white hover:bg-gray-700 rounded-lg transition-colors">
-                        <FileText className="w-5 h-5" />
+                        className="p-3 text-white hover:bg-white/10 rounded-lg transition-all">
+                        <PlusIcon className="w-6 h-6" />
                     </button>
                 </Link>
+
+                <Link to="/courses">
+                    <button
+                        title="Course List"
+                        className="p-3 text-white hover:bg-white/10 rounded-lg transition-all">
+                        <List className="w-6 h-6" />
+                    </button>
+                </Link>
+
                 <Link to="/calander">
                     <button
                         title="Calendar"
-                        className="p-3 text-gray-400 hover:text-white hover:bg-gray-700 rounded-lg transition-colors">
-                        <Calendar className="w-5 h-5" />
+                        className="p-3 text-white hover:bg-white/10 rounded-lg transition-all">
+                        <Calendar className="w-6 h-6" />
                     </button>
                 </Link>
+
                 <Link to="/comment">
                     <button
-                        title="Comment"
-                        className="p-3 text-gray-400 hover:text-white hover:bg-gray-700 rounded-lg transition-colors">
-                        <MessageSquare className="w-5 h-5" />
+                        title="Comments"
+                        className="p-3 text-white hover:bg-white/10 rounded-lg transition-all">
+                        <MessageSquare className="w-6 h-6" />
+                    </button>
+                </Link>
+
+                <Link to="/login">
+                    <button
+                        title="Logout"
+                        className="p-3 text-white hover:bg-white/10 rounded-lg transition-all">
+                        <LogOutIcon className="w-6 h-6" />
                     </button>
                 </Link>
             </div>
